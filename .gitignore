@@ -15,7 +15,7 @@ data/templates.json
 data/recordings/
 .workbuddy/
 CSL数据集/
-showcase/
+/showcase/
 docs/
 .DS_Store
 *.tsbuildinfo

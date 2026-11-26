@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="brutal">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignBridge 灵语桥 · 让 AI 不只看见手势，更理解表达</title>
+<meta name="description" content="面向听障人士与健听人士的双向手语沟通工具。手语进，普通话出；普通话说，动作图出。">
+<meta name="theme-color" content="#f1f0e8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/archivo-black@5.1.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5.1.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.1.0/400.css">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/landing.css">
+<noscript>
+  <style>
+    .preloader { display: none; }
+    .hero h1 .line > span { transform: none; }
+    .hero h1 em::after { transform: scaleX(1); }
+    [data-reveal] { opacity: 1; transform: none; }
+  </style>
+</noscript>
+</head>
+<body class="landing grain">
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<div class="preloader" id="preloader" aria-hidden="true">
+  <div class="preloader-inner">
+    <div class="preloader-top"><span>SignBridge / 灵语桥</span><span>建立连接</span></div>
+    <div class="preloader-count" id="pre-count">00</div>
+    <div class="preloader-bar"><i id="pre-bar"></i></div>
+    <div class="preloader-line">正在装载词库与动作图 …</div>
+  </div>
+</div>
+
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="page-wipe" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="index.html" aria-label="SignBridge 灵语桥 首页">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M3 21.5c4.4-9.2 21.6-9.2 26 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M3 21.5V27M29 21.5V27" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 21.8v-3.6M16 21.8v-5.4M22 21.8v-3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      </svg>
+    </span>
+    <span class="brand-word">灵语桥<small>SignBridge</small></span>
+  </a>
+
+  <nav class="nav-links" aria-label="页面导航">
+    <a href="#problem">问题</a>
+    <a href="#channels">通道</a>
+    <a href="#pipeline">链路</a>
+    <a href="#moments">影像</a>
+    <a href="#boundary">边界</a>
+  </nav>
+
+  <div class="nav-right">
+    <a class="btn btn-ghost" href="app.html" data-go-app style="min-height:42px;padding:0 18px;font-size:13px">
+      进入体验
+      <span class="arrow" aria-hidden="true">→</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="hero-atmos" aria-hidden="true"></div>
+    <span class="hero-ghost" aria-hidden="true">灵语桥</span>
+
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">双向手语沟通 · 黑客松 MVP</span>
+        <h1>
+          <span class="line"><span>让 AI 不只</span></span>
+          <span class="line"><span><em>看见手势</em></span></span>
+          <span class="line"><span>更理解表达</span></span>
+        </h1>
+        <p class="hero-sub">
+          面向听障人士与健听人士的双向沟通工具。手语一侧，动作变成词，词结合场景与人称变成一句
+          <b>自然的普通话</b>；普通话一侧，对方说的话拆成动作，从本地词库调出<b>线描动作图</b>。
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="app.html" data-go-app data-magnetic>
+            点击体验
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+          <a class="btn-link" href="#problem">它到底怎么工作？</a>
+        </div>
+
+        <dl class="hero-meta">
+          <div><dt>词库</dt><dd>50 条 · 56 张线描</dd></div>
+          <div><dt>识别通道</dt><dd>规则 / 模板 / 多模态</dd></div>
+          <div><dt>Agent</dt><dd>8 步固定流水线</dd></div>
+          <div><dt>核验状态</dt><dd>0 条通过</dd></div>
+        </dl>
+
+        <div class="hero-scroll"><i aria-hidden="true"></i>向下滚动</div>
+      </div>
+
+      <figure class="hero-figure" aria-label="手语关键点骨架实时图示">
+        <span class="fig-corner tl" aria-hidden="true"></span>
+        <span class="fig-corner br" aria-hidden="true"></span>
+        <canvas id="handCanvas" role="img" aria-label="由 21 个关键点与骨骼连线构成的手部骨架，随光标轻微移动"></canvas>
+        <span class="fig-label a">21 关键点 / 双手</span>
+        <span class="fig-label b">16 帧 · 91 维特征</span>
+        <span class="fig-label c">门限随类内离散度自适应</span>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 词条跑马灯 -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span class="ticker-item">我</span><span class="ticker-item">你</span><span class="ticker-item">医院</span>
+      <span class="ticker-item">挂号</span><span class="ticker-item">谢谢</span><span class="ticker-item">你好</span>
+      <span class="ticker-item">喝水</span><span class="ticker-item">等一下</span><span class="ticker-item">多少钱</span>
+      <span class="ticker-item">在哪里</span><span class="ticker-item">可以吗</span><span class="ticker-item">再见</span>
+    </div>
+  </div>
+
+  <!-- 照片带 -->
+  <section class="photo-band" id="moments" aria-labelledby="moments-title">
+    <div class="band-head">
+      <h2 id="moments-title" data-reveal>他们正在被听见</h2>
+      <p data-reveal style="--d:80ms">沟通发生在会议室、咖啡馆、社区活动室，也发生在医院的走廊里。影像为示意，不指向具体个人。</p>
+    </div>
+
+    <div class="band-row" id="bandRow" aria-hidden="true"></div>
+    <div class="band-row rev" id="bandRowRev" aria-hidden="true"></div>
+  </section>
+
+  <!-- 问题 -->
+  <section class="sec" id="problem">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">01 / 问题</span>
+        <h2 class="sec-title" data-reveal>把手势翻成词，只是第一步</h2>
+        <p class="sec-note" data-reveal style="--d:90ms">手语有自己的语序、省略和语境。逐词直译出来的句子，语法上也许正确，读起来却不像人话。</p>
+      </div>
+
+      <div class="statement-grid">
+        <p class="statement-lead" data-reveal>
+          手语不是<br><em>「手势 + 表情」</em><br>它是一门语言。
+        </p>
+        <div class="statement-body">
+          <p data-reveal style="--d:60ms">
+            同一段动作，在医院是「我要挂号」，在校园是「教学楼在哪」。只靠视频分类，系统永远猜不出该说哪一句。
+            SignBridge 把「识别」与「理解」拆成两件事：识别层只负责把手形、轨迹、时序变成有限的候选词；
+            理解层拿到词序列后，去读会话上下文、场景知识和最近几轮对话，再决定这句话该怎么说。
+          </p>
+          <p data-reveal style="--d:130ms">
+            当证据不够时，它不会硬翻。系统会把候选摊开，问一句「你指的是哪一个」——把判断权交回给人。
+            这条规则写在代码里，也写在界面上：需要确认时，按钮就在对话里。
+          </p>
+          <blockquote class="quote" data-reveal style="--d:200ms">
+            「让 AI 不只看见手势，更理解表达。」
+            <cite>项目 Slogan · 也是验收标准</cite>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 数字 -->
+  <section class="sec" style="padding-top:0" aria-label="项目规模">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat reveal" data-reveal><b data-count="50">0</b><span>条日常手语词条，每条都有动作分阶段说明</span></div>
+        <div class="stat" data-reveal style="--d:80ms"><b data-count="56">0</b><span>张线描动作图，本地托管，不依赖外部站点</span></div>
+        <div class="stat" data-reveal style="--d:160ms"><b data-count="8">0</b><span>步固定 Agent 流水线，每一步都可被测试覆盖</span></div>
+        <div class="stat" data-reveal style="--d:240ms"><b data-count="0">0</b><span>条素材经过手语使用者核验，界面如实标注</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三条通道 -->
+  <section class="sec" id="channels">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">02 / 通道</span>
+        <h2 class="sec-title" data-reveal>三条识别通道，<br>各自知道自己有多准</h2>
+        <p class="sec-note" data-reveal style="--d:90ms">从最快到最慢，从本机到云端。三条通道的置信度口径不同，界面会明确告诉你现在走的是哪一条。</p>
+      </div>
+
+      <div class="channels">
+        <article class="channel" data-reveal tabindex="0">
+          <span class="ch-num">01</span>
+          <h3 class="ch-name">自采模板匹配<small>Template DTW · 浏览器本地</small></h3>
+          <div>
+            <p class="ch-desc">按运动能量切分出手势段，重采样到 16 帧、91 维特征，用 k 近邻的 DTW 距离比对。门限按每个词的类内离散度自适应，超了就直接说「没认出来」，绝不硬塞一个最像的词。</p>
+            <p class="ch-detail">6 词 · 49 段真人样本 · 关键点不出本机</p>
+          </div>
+          <div class="ch-meter"><b>49</b><span>SAMPLES</span></div>
+        </article>
+
+        <article class="channel" data-reveal tabindex="0" style="--d:80ms">
+          <span class="ch-num">02</span>
+          <h3 class="ch-name">手形规则<small>Handshape rules · 演示映射</small></h3>
+          <div>
+            <p class="ch-desc">只用了手势五要素里的「手形」一项，把六种粗分类手形映射到六个词。这是让链路先跑起来的临时映射，不是手语结论，界面强制标注「映射待核验」。</p>
+            <p class="ch-detail">6 种手形 · 置信度刻意封顶 · 永不冒充识别</p>
+          </div>
+          <div class="ch-meter"><b>6</b><span>ARCHETYPES</span></div>
+        </article>
+
+        <article class="channel" data-reveal tabindex="0" style="--d:160ms">
+          <span class="ch-num">03</span>
+          <h3 class="ch-name">多模态整段理解<small>Multimodal · 抽帧上云</small></h3>
+          <div>
+            <p class="ch-desc">最多采样 24 帧交给视觉模型，对照 50 词库的动作描述识别词序列。模型返回词库之外的词会被过滤；判断不了就返回空，而不是给一个看起来很像的答案。</p>
+            <p class="ch-detail">≥ 3 帧才发起 · 约 6 秒自动提交 · 可随时打断</p>
+          </div>
+          <div class="ch-meter"><b>24</b><span>FRAMES</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流水线 -->
+  <section class="sec" id="pipeline">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">03 / 链路</span>
+        <h2 class="sec-title" data-reveal>八个阶段，每一步都看得见</h2>
+        <p class="sec-note" data-reveal style="--d:90ms">没有自主循环，没有工具选择分支。固定工作流的好处是：每条路径都能被测试覆盖，也能在路演里讲清楚。</p>
+      </div>
+
+      <div class="flow" id="flow">
+        <div class="step"><i>01</i><b>接收识别</b><span>recognize</span></div>
+        <div class="step"><i>02</i><b>读取上下文</b><span>context</span></div>
+        <div class="step"><i>03</i><b>检索近期对话</b><span>memory</span></div>
+        <div class="step"><i>04</i><b>检索场景知识</b><span>knowledge</span></div>
+        <div class="step"><i>05</i><b>歧义判断</b><span>ambiguity</span></div>
+        <div class="step"><i>06</i><b>等待确认</b><span>confirm</span></div>
+        <div class="step"><i>07</i><b>生成译文</b><span>translate</span></div>
+        <div class="step"><i>08</i><b>更新上下文</b><span>update</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 轮播 -->
+  <section class="sec" style="padding-top:0" aria-labelledby="rot-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">04 / 影像</span>
+        <h2 class="sec-title" id="rot-title" data-reveal>沟通发生的六个瞬间</h2>
+        <p class="sec-note" data-reveal style="--d:90ms">自动轮播，悬停暂停。这些画面指向同一件事：语言不同，不等于无法交谈。</p>
+      </div>
+
+      <div class="rotator" id="rotator">
+        <div class="rot-stage" id="rotStage">
+          <span class="rot-tag">MOMENT 01 / 06</span>
+          <div class="rot-caption"></div>
+        </div>
+
+        <div class="rot-side">
+          <div>
+            <div class="rot-count"><b id="rotIndex">01</b><span>/ 06</span></div>
+            <p class="rot-text" id="rotText"></p>
+            <div class="rot-controls">
+              <button type="button" id="rotPrev" aria-label="上一张影像">←</button>
+              <button type="button" id="rotNext" aria-label="下一张影像">→</button>
+              <button type="button" id="rotPlay" aria-label="暂停自动播放" aria-pressed="false">❙❙</button>
+            </div>
+            <div class="rot-dots" id="rotDots" role="tablist" aria-label="选择影像"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 边界 -->
+  <section class="sec boundary" id="boundary">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-index">05 / 边界</span>
+        <h2 class="sec-title" data-reveal>这几条不是谦虚，<br>是产品的一部分</h2>
+        <p class="sec-note" data-reveal style="--d:90ms">能力边界写在界面上，也写在文档里。一个说不清自己做不到什么的产品，不值得被信任。</p>
+      </div>
+
+      <div class="bound-line" data-reveal><s>不是手语识别</s><em>是有限词表里的动作匹配</em><small>ONLY HANDSHAPE</small></div>
+      <div class="bound-line" data-reveal style="--d:70ms"><s>33 条素材全是占位卡</s><em>0 条经过核验</em><small>PLACEHOLDER</small></div>
+      <div class="bound-line" data-reveal style="--d:140ms"><s>演示样例不是实时结果</s><em>界面强制标注「非实时」</em><small>LABELED</small></div>
+      <div class="bound-line" data-reveal style="--d:210ms"><s>不展示模型思维链</s><em>只展示系统真实完成的阶段</em><small>NO COT</small></div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" aria-labelledby="cta-title">
+    <span class="cta-ghost" aria-hidden="true">体验</span>
+    <div class="wrap">
+      <h2 id="cta-title" data-reveal>现在，试着比一句话</h2>
+      <p data-reveal style="--d:80ms">进入后可直接用示例句子体验完整链路：识别词序、结合场景、生成译文、必要时追问。所有对话保存在你的浏览器本地。</p>
+      <a class="cta-btn" href="app.html" data-go-app data-magnetic>
+        点击体验
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="cta-note">无需登录 · 不写入服务器 · 可随时删除每一轮</div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <span class="brand-word">灵语桥<small>SignBridge</small></span>
+        <p style="margin-top:14px;max-width:28ch">双向手语沟通 Web App。<br>手语进，普通话出；普通话说，动作图出。</p>
+      </div>
+      <div>
+        <h3>项目</h3>
+        <ul>
+          <li><a href="#problem">问题与定位</a></li>
+          <li><a href="#channels">三条识别通道</a></li>
+          <li><a href="#pipeline">Agent 流水线</a></li>
+          <li><a href="app.html">体验页</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>数据</h3>
+        <ul>
+          <li>50 条日常词条</li>
+          <li>56 张线描动作图</li>
+          <li>6 词 / 49 段自采样本</li>
+          <li>20 条场景知识</li>
+        </ul>
+      </div>
+      <div>
+        <h3>声明</h3>
+        <ul>
+          <li>素材未核验，仅作演示</li>
+          <li>影像为 AI 生成示意</li>
+          <li>不构成手语教学</li>
+          <li>非国家通用手语</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>SignBridge · 灵语桥 — 黑客松 MVP</span>
+      <span>硬核风格 · 纸白与信号黄</span>
+      <span>2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts/landing.js"></script>
+</body>
+</html>

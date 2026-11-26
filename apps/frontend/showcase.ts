@@ -5,9 +5,10 @@ import { dirname, extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Plugin } from 'vite';
 
-const directory = fileURLToPath(new URL('../../showcase/', import.meta.url));
+const directory = fileURLToPath(new URL('./showcase/', import.meta.url));
+const styleDirectory = fileURLToPath(new URL('./src/styles/', import.meta.url));
 
-// 展示页资源不随仓库分发。目录缺失时插件整体跳过，
+// 落地页资源放在本包内。目录缺失时插件整体跳过，
 // 构建与开发仍可正常进行，只是没有展示页和它带来的字体。
 const enabled = existsSync(join(directory, 'index.html'));
 
@@ -37,6 +38,8 @@ const mime: Record<string, string> = {
 
 async function content(name: string) {
   if (name === 'fonts.css') return fontCss;
+  // 设计令牌只有一份，落地页和应用共用 src/styles/tokens.css
+  if (name === 'styles/tokens.css') return readFile(join(styleDirectory, 'tokens.css'));
   const bytes = await readFile(fontAssets.get(name) ?? join(directory, name));
   if (name !== 'index.html') return bytes;
   return bytes.toString('utf8')
