@@ -1,0 +1,79 @@
+{
+  "scene": "hospital",
+  "version": "1.0",
+  "note": "通用医院导诊流程整理，具体科室位置与流程以实际机构为准；verified=false 表示尚未经机构或专业人员核验。",
+  "items": [
+    {
+      "id": "hosp_reg_01",
+      "topic": "medical_registration",
+      "title": "门诊挂号流程",
+      "body": "初诊一般先到一楼大厅办理就诊卡或绑定电子健康卡，再到对应科室分诊台取号候诊。部分医院支持自助机与线上挂号，可直接凭码到分诊台报到。",
+      "tags": ["挂号", "医院", "流程", "就诊卡"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_dept_01",
+      "topic": "department_location",
+      "title": "内科位置与范围",
+      "body": "内科通常位于门诊楼二层，主要处理发热、咳嗽、头痛、腹痛等非手术类常见病。若不确定挂哪个科，可先到导医台咨询。",
+      "tags": ["内科", "科室", "位置", "在哪里", "导医"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_symptom_01",
+      "topic": "symptom_description",
+      "title": "就诊时如何描述症状",
+      "body": "向医生说明三件事：哪里不舒服、持续多久、有没有加重。例如“头疼三天，晚上更明显”。发热请先到预检分诊测量体温。",
+      "tags": ["头疼", "发烧", "症状", "描述"],
+      "source": "通用就诊沟通指引",
+      "verified": false
+    },
+    {
+      "id": "hosp_pharm_01",
+      "topic": "pharmacy",
+      "title": "取药流程",
+      "body": "缴费完成后到药房窗口取药，先自助机报到再等叫号。取药时出示就诊卡或缴费单，药师会说明用法用量。",
+      "tags": ["药", "药房", "取药", "在哪里"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_pay_01",
+      "topic": "payment",
+      "title": "缴费方式",
+      "body": "门诊缴费可在自助机、人工窗口或线上完成。费用包含挂号费、检查费和药费，具体金额以缴费单为准。",
+      "tags": ["多少钱", "缴费", "费用", "多少钱"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_toilet_01",
+      "topic": "facility",
+      "title": "卫生间位置",
+      "body": "门诊楼每层电梯厅旁均设有卫生间，一层大厅东侧有无障碍卫生间。",
+      "tags": ["厕所", "位置", "在哪里"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_hours_01",
+      "topic": "hours",
+      "title": "门诊时间",
+      "body": "普通门诊通常上午 8:00–12:00、下午 14:00–17:30，周末部分科室停诊。急诊 24 小时开放。",
+      "tags": ["几点", "时间", "门诊", "上班"],
+      "source": "通用导诊流程整理",
+      "verified": false
+    },
+    {
+      "id": "hosp_help_01",
+      "topic": "assistance",
+      "title": "现场求助渠道",
+      "body": "大厅设导医台，可协助填单、指路和联系轮椅服务。听障人士可请工作人员通过文字或手写板沟通。",
+      "tags": ["帮忙", "导医", "护士", "求助"],
+      "source": "通用无障碍服务指引",
+      "verified": false
+    }
+  ]
+}

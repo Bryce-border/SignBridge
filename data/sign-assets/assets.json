@@ -1,0 +1,336 @@
+{
+  "version": "1.0",
+  "note": "全部为程序化生成的占位卡（mediaType=placeholder），没有任何真实手语视频。verified=false 表示未经过手语使用者核验。拿到授权素材后，把文件放入本目录并新增 video/gif 条目即可，无需改代码。",
+  "items": [
+    {
+      "id": "PH_HOSPITAL",
+      "gloss": "医院",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_DOCTOR",
+      "gloss": "医生",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_MEDICINE",
+      "gloss": "药",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_INTERNAL",
+      "gloss": "内科",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_PRICE",
+      "gloss": "多少钱",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_TOILET",
+      "gloss": "厕所",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_REGISTER",
+      "gloss": "挂号",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_HEADACHE",
+      "gloss": "头疼",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_FEVER",
+      "gloss": "发烧",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_WAIT",
+      "gloss": "等一下",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_CLASSROOM",
+      "gloss": "教室",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_TEACHER",
+      "gloss": "老师",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_LIBRARY",
+      "gloss": "图书馆",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_DORM",
+      "gloss": "宿舍",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_CANTEEN",
+      "gloss": "食堂",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_COURSE",
+      "gloss": "课程",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_PHONE",
+      "gloss": "电话",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_CLASS",
+      "gloss": "上课",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_FIND",
+      "gloss": "找",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_TIME",
+      "gloss": "几点",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_THANKS",
+      "gloss": "谢谢",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_HELP",
+      "gloss": "帮忙",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_WHERE",
+      "gloss": "在哪里",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_OKAY",
+      "gloss": "可以吗",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_ME",
+      "gloss": "我",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_YOU",
+      "gloss": "你",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_COME",
+      "gloss": "来",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_GO",
+      "gloss": "去",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_HELLO",
+      "gloss": "你好",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_HELLO_PL",
+      "gloss": "你们好",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_HELLO_ALL",
+      "gloss": "大家好",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_MORNING",
+      "gloss": "早上好",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    },
+    {
+      "id": "PH_LOVE",
+      "gloss": "爱",
+      "mediaType": "placeholder",
+      "path": "",
+      "source": "placeholder_generated",
+      "verified": false,
+      "reviewer": null,
+      "license": "internal_demo_only"
+    }
+  ]
+}

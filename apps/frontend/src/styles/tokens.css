@@ -1,0 +1,292 @@
+/* =========================================================
+   SignBridge 展示站 · 设计令牌
+   视觉方向已锁定为「硬核」：纸白、墨黑、信号黄、零圆角、硬投影
+   组件只读语义变量，换风格只需改这一层
+   ========================================================= */
+
+:root {
+  --maxw: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+
+  --dur-1: 0.16s;
+  --dur-2: 0.32s;
+  --dur-3: 0.64s;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --font-sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
+  --font-serif: "Fraunces", "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  --font-cjk-serif: "Noto Serif SC", "Songti SC", "STSong", SimSun, serif;
+  --font-black: "Archivo Black", "Arial Black", "Microsoft YaHei", sans-serif;
+  --font-kai: "Fraunces", "Kaiti SC", "KaiTi", "Noto Serif SC", serif;
+
+  --fz-xs: 12px;
+  --fz-sm: 13px;
+  --fz-base: 16px;
+  --fz-md: 18px;
+  --fz-lg: clamp(20px, 2vw, 24px);
+  --fz-xl: clamp(26px, 3.4vw, 40px);
+  --fz-2xl: clamp(34px, 5vw, 60px);
+  --fz-3xl: clamp(46px, 8.6vw, 112px);
+}
+
+/* ---------- 硬核：粗野原始，纸白 + 信号黄 ---------- */
+:root {
+  --bg: #f1f0e8;
+  --bg-elev: #fffdf2;
+  --surface: #fffdf2;
+  --surface-2: #e9e7da;
+  --ink: #111110;
+  --ink-2: #2a2a26;
+  --muted: #4f4f46;
+  --line: #111110;
+  --line-2: #111110;
+  --accent: #ffdd00;
+  --accent-ink: #111110;
+  --accent-soft: rgba(255, 221, 0, 0.28);
+  --alt: #ff3b1f;
+  --alt-ink: #fffdf2;
+  --radius-s: 0px;
+  --radius-m: 0px;
+  --radius-l: 0px;
+  --border-w: 3px;
+  --shadow-1: 3px 3px 0 var(--ink);
+  --shadow-2: 6px 6px 0 var(--ink);
+  --shadow-3: 10px 10px 0 var(--ink);
+  --hard: 6px 6px 0 var(--ink);
+  --font-display: var(--font-black);
+  --font-body: var(--font-sans);
+  --grain-opacity: 0.03;
+  --theme-transition: 0s;
+}
+
+/* =========================================================
+   基础层
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fz-base);
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color var(--theme-transition) ease, color var(--theme-transition) ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+ul,
+ol,
+dl {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+
+html[data-theme="brutal"] :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+:root {
+  scrollbar-color: var(--line-2) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line-2);
+  border-radius: 99px;
+  border: 3px solid var(--bg);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 纹理：颗粒叠加，给平色表面一点空气 */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+
+.wrap {
+  width: min(100% - var(--gutter) * 2, var(--maxw));
+  margin-inline: auto;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 品牌标识：两页共用 */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  min-height: 44px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  flex: none;
+}
+
+.brand-mark svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brand-word {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.brand-word small {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-160%);
+  transition: transform var(--dur-2) var(--ease);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* 主题切换时给一点整体呼吸 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}

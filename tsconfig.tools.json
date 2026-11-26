@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+    "scripts/**/*.ts",
+    "apps/frontend/src/vision/selfTest.ts",
+    "apps/frontend/test/**/*.ts"
+  ]
+}

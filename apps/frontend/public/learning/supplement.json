@@ -1,0 +1,8 @@
+[
+  { "scene": "meeting", "gloss": "名字", "actionDescription": "", "imageFile": "mingzi.jpg", "source": "" },
+  { "scene": "meeting", "gloss": "认识", "actionDescription": "", "imageFile": "renshi.jpg", "source": "" },
+  { "scene": "meal", "gloss": "米饭", "actionDescription": "", "imageFile": "mifan.jpg", "source": "" },
+  { "scene": "meal", "gloss": "面条", "actionDescription": "", "imageFile": "miantiao.jpg", "source": "" },
+  { "scene": "travel", "gloss": "地铁", "actionDescription": "", "imageFile": "ditie.jpg", "source": "" },
+  { "scene": "travel", "gloss": "车站", "actionDescription": "", "imageFile": "chezhan.jpg", "source": "" }
+]

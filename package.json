@@ -1,0 +1,33 @@
+{
+  "name": "signbridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "npm --workspace @signbridge/frontend run dev",
+    "dev:server": "npm --workspace @signbridge/gateway run dev",
+    "build": "npm --workspace @signbridge/frontend run build",
+    "start": "npm --workspace @signbridge/gateway run start",
+    "test": "node scripts/run-tests.mjs",
+    "typecheck": "tsc -p services/gateway/tsconfig.json --noEmit && tsc -p services/agent-service/tsconfig.json --noEmit && tsc -p tsconfig.tools.json",
+    "setup:cv": "node scripts/copy-mediapipe.mjs",
+    "validate:data": "node scripts/validate-data.mjs",
+    "calibrate": "node --import tsx scripts/calibrate.ts",
+    "eval": "node --import tsx scripts/eval-agent.ts",
+    "agent:serve": "npm --workspace @signbridge/agent-service run serve",
+    "import:external": "node --import tsx scripts/import-external.ts",
+    "csl:prepare": "node scripts/csl/prepare.mjs",
+    "csl:evaluate": "node scripts/csl/evaluate.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

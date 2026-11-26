@@ -1,0 +1,34 @@
+{
+  "version": "1.0",
+  "note": "评估用样例。expect 里 clarify 表示应当追问，contains 表示译文应包含该词，unsupported 表示应明确不支持。",
+  "cases": [
+    { "id": "c01", "scene": "hospital", "gloss": [["医院", 0.92]], "expect": { "contains": "医院" } },
+    { "id": "c02", "scene": "hospital", "gloss": [["在哪里", 0.83]], "expect": { "clarify": true } },
+    {
+      "id": "c03",
+      "scene": "hospital",
+      "prelude": [["内科", 0.9]],
+      "gloss": [["挂号", 0.9]],
+      "expect": { "contains": "内科" }
+    },
+    { "id": "c04", "scene": "hospital", "gloss": [["药", 0.41]], "expect": { "clarify": true } },
+    { "id": "c05", "scene": "campus", "gloss": [["在哪里", 0.8]], "expect": { "clarify": true } },
+    { "id": "c06", "scene": "campus", "gloss": [["图书馆", 0.9]], "expect": { "contains": "图书馆" } },
+    { "id": "c07", "scene": "hospital", "gloss": [["厕所", 0.9]], "expect": { "contains": "卫生间" } },
+    {
+      "id": "c08",
+      "scene": "hospital",
+      "gloss": [
+        ["头疼", 0.85],
+        ["发烧", 0.8]
+      ],
+      "expect": { "contains": "头疼" }
+    },
+    { "id": "c09", "scene": "campus", "gloss": [["老师", 0.88]], "expect": { "contains": "老师" } },
+    { "id": "c10", "scene": "campus", "gloss": [["几点", 0.7]], "expect": { "clarify": true } },
+    { "id": "c11", "scene": "hospital", "gloss": [["火星", 0.9]], "expect": { "unsupported": true } },
+    { "id": "c12", "scene": "hospital", "gloss": [["谢谢", 0.9]], "expect": { "contains": "谢谢" } },
+    { "id": "c13", "scene": "campus", "gloss": [["教室", 0.86]], "expect": { "contains": "教室" } },
+    { "id": "c14", "scene": "hospital", "gloss": [["多少钱", 0.84]], "expect": { "contains": "多少钱" } }
+  ]
+}

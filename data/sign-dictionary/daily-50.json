@@ -1,0 +1,1081 @@
+{
+  "version": "1.0",
+  "title": "日常手语 50 词演示词库",
+  "source": {
+    "name": "SignTrace · 以手寻语",
+    "url": "https://shouyulove.cn/signtrace/vocab",
+    "lookupUrlPrefix": "https://shouyulove.cn/signtrace/vocab?q=",
+    "dictionaryAttribution": "网站页脚称词典数据源自《国家通用手语词典》",
+    "accessedAt": "2026-11-26",
+    "checkedAt": "2026-11-26",
+    "imageLocalDir": "images/"
+  },
+  "note": "50 个词项为演示用候选集。动作说明与线描图于 2026-11-26 逐个在 SignTrace · 以手寻语 站点搜索并取首条结果录入，线描图已下载到本目录 images/ 下（imagePath 为相对路径）。50 条有动作说明，其中 6 条为词条拼合（matchType=composed，composedFrom 记录各部件来源）、1 条取词典备选条目（candidate_entry）；其余为词典原文（exact）或基词释义（partial）。所有词条仍待手语使用者核验。",
+  "items": [
+    {
+      "gloss": "我",
+      "pinyin": "wo",
+      "dictionaryLabel": "我",
+      "dictionarySignId": 5321,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/wo.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5321",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%88%91",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸食指，指一下自己（或一手手掌拍一下胸部）。",
+      "actionPhases": [
+        "一手伸食指，指一下自己（或一手手掌拍一下胸部）。"
+      ]
+    },
+    {
+      "gloss": "你",
+      "pinyin": "ni",
+      "aliases": [
+        "您"
+      ],
+      "dictionaryLabel": "你、您",
+      "confusableWith": [
+        "你们"
+      ],
+      "actionDescription": "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
+      "actionPhases": [
+        "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。"
+      ],
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3753",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BD%A0",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "dictionarySignId": 3753,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/ni.jpg",
+      "dictionaryCheckedAt": "2026-11-26",
+      "matchType": "exact"
+    },
+    {
+      "gloss": "你们",
+      "pinyin": "nimen",
+      "dictionaryLabel": "你们",
+      "sharedPrefixWith": "你",
+      "distinguishingPhaseStart": 2,
+      "actionDescription": "（一）一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。",
+      "actionPhases": [
+        "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
+        "一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。"
+      ],
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3755",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BD%A0%E4%BB%AC",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "dictionarySignId": 3755,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/nimen.jpg",
+      "dictionaryCheckedAt": "2026-11-26",
+      "matchType": "exact"
+    },
+    {
+      "gloss": "他",
+      "pinyin": "ta",
+      "dictionaryLabel": "他、她、它",
+      "dictionarySignId": 4819,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/ta.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4819",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BB%96",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸食指（或一手斜伸，掌心向上），指向侧方第三者。",
+      "actionPhases": [
+        "一手伸食指（或一手斜伸，掌心向上），指向侧方第三者。"
+      ]
+    },
+    {
+      "gloss": "我们",
+      "pinyin": "women",
+      "dictionaryLabel": "我们",
+      "dictionarySignId": 5322,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/women.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5322",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%88%91%E4%BB%AC",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "（一）一手伸食指，指一下自己（或一手手掌拍一下胸部）。\n（二）一手横伸，掌心向下，顺时针平行转动半圈。",
+      "actionPhases": [
+        "一手伸食指，指一下自己（或一手手掌拍一下胸部）。",
+        "一手横伸，掌心向下，顺时针平行转动半圈。"
+      ]
+    },
+    {
+      "gloss": "大家",
+      "pinyin": "dajia",
+      "dictionaryLabel": "大家、大伙儿",
+      "dictionarySignId": 1045,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/dajia.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1045",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%A4%A7%E5%AE%B6",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手横伸，掌心向下，顺时针平行转动半圈。",
+      "actionPhases": [
+        "一手横伸，掌心向下，顺时针平行转动半圈。"
+      ]
+    },
+    {
+      "gloss": "朋友",
+      "pinyin": "pengyou",
+      "dictionaryLabel": "朋友、伙伴",
+      "dictionarySignId": 3899,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/pengyou.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3899",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%9C%8B%E5%8F%8B",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手伸拇指，互碰两下。",
+      "actionPhases": [
+        "双手伸拇指，互碰两下。"
+      ]
+    },
+    {
+      "gloss": "家",
+      "pinyin": "jia",
+      "dictionaryLabel": "家、家庭、房子、房",
+      "dictionarySignId": 2518,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/jia.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/2518",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%AE%B6",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手搭成“∧”形，表示家。",
+      "actionPhases": [
+        "双手搭成“∧”形，表示家。"
+      ]
+    },
+    {
+      "gloss": "学校",
+      "pinyin": "xuexiao",
+      "dictionaryLabel": "学校",
+      "dictionarySignId": 5717,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/xuexiao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5717",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%AD%A6%E6%A0%A1",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "（一）双手斜伸，掌心向内，置于身前。\n（二）双手搭成“”形。",
+      "actionPhases": [
+        "双手斜伸，掌心向内，置于身前。",
+        "双手搭成“”形。"
+      ],
+      "dictionaryNote": "源词典该处引号内为空字符（疑为图形符号丢失），此处照录原文，实际手形需核验。"
+    },
+    {
+      "gloss": "医院",
+      "pinyin": "yiyuan",
+      "dictionaryLabel": "医院",
+      "dictionarySignId": 5889,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/yiyuan.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5889",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%8C%BB%E9%99%A2",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "（一）一手拇、食指搭成“十”字形，置于前额。\n（二）双手搭成“∧”形。",
+      "actionPhases": [
+        "一手拇、食指搭成“十”字形，置于前额。",
+        "双手搭成“∧”形。"
+      ]
+    },
+    {
+      "gloss": "医生",
+      "pinyin": "yisheng",
+      "dictionaryLabel": "医生、大夫",
+      "dictionarySignId": 5885,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/yisheng.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5885",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%8C%BB%E7%94%9F",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手拇、食指搭成“十”字形，置于前额。",
+      "actionPhases": [
+        "一手拇、食指搭成“十”字形，置于前额。"
+      ]
+    },
+    {
+      "gloss": "药",
+      "pinyin": "yao",
+      "dictionaryLabel": "药、服药、吃药",
+      "dictionarySignId": 5828,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/yao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5828",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E8%8D%AF",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "口张开，一手拇、食指捏成小圆形，从嘴部移向喉部，如吃药片状。",
+      "actionPhases": [
+        "口张开，一手拇、食指捏成小圆形，从嘴部移向喉部，如吃药片状。"
+      ]
+    },
+    {
+      "gloss": "厕所",
+      "pinyin": "cesuo",
+      "dictionaryLabel": "厕所、卫生间",
+      "dictionarySignId": 610,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/cesuo.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/610",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%8E%95%E6%89%80",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手拇、食指弯曲，其他三指直立，掌心向前，左右微晃。",
+      "actionPhases": [
+        "一手拇、食指弯曲，其他三指直立，掌心向前，左右微晃。"
+      ]
+    },
+    {
+      "gloss": "老师",
+      "pinyin": "laoshi",
+      "dictionaryLabel": "老师、先生",
+      "dictionarySignId": 3140,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/laoshi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3140",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E8%80%81%E5%B8%88",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇指，贴于胸部。",
+      "actionPhases": [
+        "一手伸拇指，贴于胸部。"
+      ]
+    },
+    {
+      "gloss": "工作",
+      "pinyin": "gongzuo",
+      "dictionaryLabel": "工作、上班",
+      "dictionarySignId": 1859,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/gongzuo.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1859",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%B7%A5%E4%BD%9C",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "（一）左手食、中指与右手食指搭成“工”字形。\n（二）双手握拳，一上一下，右拳向下砸一下左拳。",
+      "actionPhases": [
+        "左手食、中指与右手食指搭成“工”字形。",
+        "双手握拳，一上一下，右拳向下砸一下左拳。"
+      ]
+    },
+    {
+      "gloss": "吃饭",
+      "pinyin": "chifan",
+      "dictionaryLabel": "饭、吃、吃饭",
+      "dictionarySignId": 1562,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/chifan.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1562",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%90%83%E9%A5%AD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸食、中指，向嘴边拨动一（或两）下，如用筷子吃饭状。",
+      "actionPhases": [
+        "一手伸食、中指，向嘴边拨动一（或两）下，如用筷子吃饭状。"
+      ]
+    },
+    {
+      "gloss": "喝水",
+      "pinyin": "heshui",
+      "dictionaryStatus": "not_found",
+      "dictionaryCandidates": [],
+      "dictionaryCheckedAt": "2026-11-26",
+      "dictionaryLabel": "喝 + 水",
+      "composedFrom": [
+        {
+          "gloss": "喝",
+          "dictionaryLabel": "喝",
+          "signId": 2145,
+          "actionDescription": "一手五指成半圆形，如拿杯子状，模仿喝水的动作。\n（可根据实际表示喝的动作）",
+          "imagePath": "images/heshui-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/2145"
+        },
+        {
+          "gloss": "水",
+          "dictionaryLabel": "水",
+          "signId": 4707,
+          "actionDescription": "一手伸食指，指尖贴于下嘴唇，表示数量较少或面积较小的水，如墨水。",
+          "imagePath": "images/heshui-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/4707"
+        }
+      ],
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%96%9D%E6%B0%B4",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "actionDescription": "（一）喝：一手五指成半圆形，如拿杯子状，模仿喝水的动作。\n（可根据实际表示喝的动作）\n（二）水：一手伸食指，指尖贴于下嘴唇，表示数量较少或面积较小的水，如墨水。",
+      "actionPhases": [
+        "一手五指成半圆形，如拿杯子状，模仿喝水的动作。",
+        "一手伸食指，指尖贴于下嘴唇，表示数量较少或面积较小的水，如墨水。"
+      ],
+      "reviewNote": "站内无「喝水」独立词条。以下说明由词典中「喝」「水」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。"
+    },
+    {
+      "gloss": "休息",
+      "pinyin": "xiuxi",
+      "dictionaryLabel": "休息、休假",
+      "dictionarySignId": 5670,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/xiuxi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5670",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BC%91%E6%81%AF",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手交叉，手背向外，贴于胸部，表示休息的意思。",
+      "actionPhases": [
+        "双手交叉，手背向外，贴于胸部，表示休息的意思。"
+      ]
+    },
+    {
+      "gloss": "睡觉",
+      "pinyin": "shuijiao",
+      "dictionaryLabel": "睡觉、居住",
+      "dictionarySignId": 4731,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/shuijiao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4731",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E7%9D%A1%E8%A7%89",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手掌心贴于脸部，头微侧，闭眼，如睡觉状。",
+      "actionPhases": [
+        "一手掌心贴于脸部，头微侧，闭眼，如睡觉状。"
+      ]
+    },
+    {
+      "gloss": "来",
+      "pinyin": "lai",
+      "dictionaryLabel": "来",
+      "dictionarySignId": 3105,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/lai.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3105",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%9D%A5",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手平伸，掌心向下，五指微曲，向内挥动一下。",
+      "actionPhases": [
+        "一手平伸，掌心向下，五指微曲，向内挥动一下。"
+      ]
+    },
+    {
+      "gloss": "去",
+      "pinyin": "qu",
+      "dictionaryLabel": "去、出",
+      "dictionarySignId": 4204,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/qu.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4204",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%8E%BB",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇、小指，指尖朝外，从内向外移动。",
+      "actionPhases": [
+        "一手伸拇、小指，指尖朝外，从内向外移动。"
+      ]
+    },
+    {
+      "gloss": "想要",
+      "pinyin": "xiangyao",
+      "dictionaryStatus": "not_found",
+      "dictionaryCandidates": [],
+      "dictionaryCheckedAt": "2026-11-26",
+      "dictionaryLabel": "想 + 要",
+      "composedFrom": [
+        {
+          "gloss": "想",
+          "dictionaryLabel": "思想、想、思考",
+          "signId": 4749,
+          "actionDescription": "一手伸食指，在太阳穴前后转动两圈，面露思考的表情。",
+          "imagePath": "images/xiangyao-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/4749"
+        },
+        {
+          "gloss": "要",
+          "dictionaryLabel": "要、需要、须要",
+          "signId": 5835,
+          "actionDescription": "一手平伸，掌心向上，向后移动一下。",
+          "imagePath": "images/xiangyao-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/5835"
+        }
+      ],
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%83%B3%E8%A6%81",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "actionDescription": "（一）想：一手伸食指，在太阳穴前后转动两圈，面露思考的表情。\n（二）要：一手平伸，掌心向上，向后移动一下。",
+      "actionPhases": [
+        "一手伸食指，在太阳穴前后转动两圈，面露思考的表情。",
+        "一手平伸，掌心向上，向后移动一下。"
+      ],
+      "reviewNote": "站内无「想要」独立词条。以下说明由词典中「想」「要」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。"
+    },
+    {
+      "gloss": "不要",
+      "pinyin": "buyao",
+      "dictionaryLabel": "不、别、甭、勿",
+      "dictionarySignId": 493,
+      "dictionarySearchRank": 2,
+      "imagePath": "images/buyao-1.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/493",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%B8%8D%E8%A6%81",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_candidate_entry",
+      "signerVerified": false,
+      "matchType": "candidate_entry",
+      "dictionaryStatus": "needs_review",
+      "dictionaryCandidates": [
+        "没事、不要紧",
+        "不、别、甭、勿",
+        "休想"
+      ],
+      "reviewNote": "站内无「不要」独立词条，此处取词典否定词条目「不、别、甭、勿」（搜索第 2 位）。手语里「不要」通常就用这一否定手形，是否需叠加「要」待核验。",
+      "actionDescription": "一手直立，掌心向外，左右摆动几下。",
+      "actionPhases": [
+        "一手直立，掌心向外，左右摆动几下。"
+      ]
+    },
+    {
+      "gloss": "有",
+      "pinyin": "you",
+      "dictionaryLabel": "有",
+      "dictionarySignId": 6043,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/you.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/6043",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%9C%89",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇、食指，手背向下，拇指不动，食指向内弯动两下。",
+      "actionPhases": [
+        "一手伸拇、食指，手背向下，拇指不动，食指向内弯动两下。"
+      ]
+    },
+    {
+      "gloss": "没有",
+      "pinyin": "meiyou",
+      "dictionaryLabel": "没有",
+      "dictionarySignId": 3496,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/meiyou.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3496",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%B2%A1%E6%9C%89",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇、食、中指，指尖朝上，互捻一下，然后手平伸。",
+      "actionPhases": [
+        "一手伸拇、食、中指，指尖朝上，互捻一下，然后手平伸。"
+      ]
+    },
+    {
+      "gloss": "是",
+      "pinyin": "shi",
+      "dictionaryLabel": "是",
+      "dictionarySignId": 4592,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/shi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4592",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%98%AF",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手食、中指相叠，指尖朝前上方，向下一顿。",
+      "actionPhases": [
+        "一手食、中指相叠，指尖朝前上方，向下一顿。"
+      ]
+    },
+    {
+      "gloss": "不是",
+      "pinyin": "bushi",
+      "dictionaryLabel": "不是",
+      "dictionarySignId": 516,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/bushi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/516",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%B8%8D%E6%98%AF",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手食、中指相叠，指尖朝上，左右晃动两下。",
+      "actionPhases": [
+        "一手食、中指相叠，指尖朝上，左右晃动两下。"
+      ]
+    },
+    {
+      "gloss": "好",
+      "pinyin": "hao",
+      "dictionaryLabel": "好",
+      "dictionarySignId": 2138,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/hao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/2138",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%A5%BD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇指，面露赞赏的表情。",
+      "actionPhases": [
+        "一手伸拇指，面露赞赏的表情。"
+      ]
+    },
+    {
+      "gloss": "不好",
+      "pinyin": "buhao",
+      "dictionaryLabel": "不 + 好",
+      "dictionarySignId": 503,
+      "dictionarySearchRank": 1,
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%B8%8D%E5%A5%BD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "dictionaryStatus": "needs_review",
+      "dictionaryCandidates": [
+        "不好意思",
+        "褒贬、好不好",
+        "坏",
+        "差、差距"
+      ],
+      "reviewNote": "站内无「不好」独立词条。以下说明由词典中「不」「好」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。",
+      "composedFrom": [
+        {
+          "gloss": "不",
+          "dictionaryLabel": "不、别、甭、勿",
+          "signId": 493,
+          "actionDescription": "一手直立，掌心向外，左右摆动几下。",
+          "imagePath": "images/buhao-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/493"
+        },
+        {
+          "gloss": "好",
+          "dictionaryLabel": "好",
+          "signId": 2138,
+          "actionDescription": "一手伸拇指，面露赞赏的表情。",
+          "imagePath": "images/buhao-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/2138"
+        }
+      ],
+      "actionDescription": "（一）不：一手直立，掌心向外，左右摆动几下。\n（二）好：一手伸拇指，面露赞赏的表情。",
+      "actionPhases": [
+        "一手直立，掌心向外，左右摆动几下。",
+        "一手伸拇指，面露赞赏的表情。"
+      ]
+    },
+    {
+      "gloss": "可以吗",
+      "pinyin": "keyima",
+      "dictionaryLabel": "可以、能、能够、能量",
+      "dictionarySignId": 2994,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/keyima.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/2994",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%8F%AF%E4%BB%A5%E5%90%97",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "一手直立，掌心向外，然后食、中、无名、小指用力弯动一下，面露肯定的表情，表示可以、能够的意思；也用于表示物理学中“能（能量）”的概念。",
+      "actionPhases": [
+        "一手直立，掌心向外，然后食、中、无名、小指用力弯动一下，面露肯定的表情，表示可以、能够的意思；也用于表示物理学中“能（能量）”的概念。"
+      ],
+      "reviewNote": "词典首条释义为「可以、能、能够、能量」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。"
+    },
+    {
+      "gloss": "请",
+      "pinyin": "qing",
+      "dictionaryLabel": "请、让、招待、接待",
+      "dictionarySignId": 4174,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/qing.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4174",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E8%AF%B7",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手平伸，掌心向上，同时向一侧移动一下，面带笑容。\n（可根据实际表示请的动作）",
+      "actionPhases": [
+        "双手平伸，掌心向上，同时向一侧移动一下，面带笑容。"
+      ],
+      "dictionaryNote": "（可根据实际表示请的动作）"
+    },
+    {
+      "gloss": "谢谢",
+      "pinyin": "xiexie",
+      "aliases": [
+        "感谢",
+        "致谢"
+      ],
+      "dictionaryLabel": "感谢、谢谢、致谢",
+      "actionDescription": "一手（或双手）伸拇指，向前弯动两下，面带笑容。",
+      "actionPhases": [
+        "一手（或双手）伸拇指，向前弯动两下，面带笑容。"
+      ],
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1767",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E8%B0%A2%E8%B0%A2",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "dictionarySignId": 1767,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/xiexie.jpg",
+      "dictionaryCheckedAt": "2026-11-26",
+      "matchType": "exact"
+    },
+    {
+      "gloss": "对不起",
+      "pinyin": "duibuqi",
+      "dictionaryLabel": "抱歉、道歉、赔礼、对不起",
+      "dictionarySignId": 249,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/duibuqi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/249",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%AF%B9%E4%B8%8D%E8%B5%B7",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手五指并拢，掌心向下，贴于前额一侧，如军人行军礼状，然后伸小指，向胸部点几下，表示向人道歉并自责。",
+      "actionPhases": [
+        "一手五指并拢，掌心向下，贴于前额一侧，如军人行军礼状，然后伸小指，向胸部点几下，表示向人道歉并自责。"
+      ]
+    },
+    {
+      "gloss": "没关系",
+      "pinyin": "meiguanxi",
+      "dictionaryLabel": "没关系",
+      "dictionarySignId": 3487,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/meiguanxi.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3487",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%B2%A1%E5%85%B3%E7%B3%BB",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手拇、食指套环，再向两侧打开，表示自己与某人或某事物没有关系。",
+      "actionPhases": [
+        "双手拇、食指套环，再向两侧打开，表示自己与某人或某事物没有关系。"
+      ]
+    },
+    {
+      "gloss": "再见",
+      "pinyin": "zaijian",
+      "dictionaryLabel": "再见、告别",
+      "dictionarySignId": 6178,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/zaijian.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/6178",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%86%8D%E8%A7%81",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手上举，掌心向外，左右摆动几下，面带笑容。\n（可根据实际表示再见的动作）",
+      "actionPhases": [
+        "一手上举，掌心向外，左右摆动几下，面带笑容。"
+      ],
+      "dictionaryNote": "（可根据实际表示再见的动作）"
+    },
+    {
+      "gloss": "你好",
+      "pinyin": "nihao",
+      "dictionaryStatus": "not_found",
+      "dictionaryCandidates": [],
+      "dictionaryCheckedAt": "2026-11-26",
+      "dictionaryLabel": "你 + 好",
+      "composedFrom": [
+        {
+          "gloss": "你",
+          "dictionaryLabel": "你、您",
+          "signId": 3753,
+          "actionDescription": "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
+          "imagePath": "images/nihao-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/3753"
+        },
+        {
+          "gloss": "好",
+          "dictionaryLabel": "好",
+          "signId": 2138,
+          "actionDescription": "一手伸拇指，面露赞赏的表情。",
+          "imagePath": "images/nihao-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/2138"
+        }
+      ],
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BD%A0%E5%A5%BD",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "actionDescription": "（一）你：一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）好：一手伸拇指，面露赞赏的表情。",
+      "actionPhases": [
+        "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
+        "一手伸拇指，面露赞赏的表情。"
+      ],
+      "reviewNote": "站内无「你好」独立词条。以下说明由词典中「你」「好」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。"
+    },
+    {
+      "gloss": "你们好",
+      "pinyin": "nimenhao",
+      "dictionaryLabel": "你们",
+      "dictionarySignId": 3755,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/nimenhao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3755",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BD%A0%E4%BB%AC%E5%A5%BD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "（一）一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。",
+      "actionPhases": [
+        "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
+        "一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。"
+      ],
+      "reviewNote": "词典首条释义为「你们」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。"
+    },
+    {
+      "gloss": "大家好",
+      "pinyin": "dajiahao",
+      "dictionaryLabel": "大家、大伙儿",
+      "dictionarySignId": 1045,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/dajiahao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1045",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%A4%A7%E5%AE%B6%E5%A5%BD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "一手横伸，掌心向下，顺时针平行转动半圈。",
+      "actionPhases": [
+        "一手横伸，掌心向下，顺时针平行转动半圈。"
+      ],
+      "reviewNote": "词典首条释义为「大家、大伙儿」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。"
+    },
+    {
+      "gloss": "早上好",
+      "pinyin": "zaoshanghao",
+      "dictionaryLabel": "早上",
+      "dictionarySignId": 6191,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/zaoshanghao.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/6191",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%97%A9%E4%B8%8A%E5%A5%BD",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "一手五指撮合，手背向上，虎口朝内，置于面前，边向上做弧形移动边张开。\n（“早上”的手语存在地域差异，可根据实际选择使用）",
+      "actionPhases": [
+        "一手五指撮合，手背向上，虎口朝内，置于面前，边向上做弧形移动边张开。"
+      ],
+      "reviewNote": "词典首条释义为「早上」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。",
+      "dictionaryNote": "（“早上”的手语存在地域差异，可根据实际选择使用）"
+    },
+    {
+      "gloss": "爱",
+      "pinyin": "ai",
+      "dictionaryLabel": "爱",
+      "actionDescription": "左手伸拇指；右手轻轻抚摸左手拇指背，面露怜爱的表情。",
+      "actionPhases": [
+        "左手伸拇指；右手轻轻抚摸左手拇指背，面露怜爱的表情。"
+      ],
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/19",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E7%88%B1",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "dictionarySignId": 19,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/ai.jpg",
+      "dictionaryCheckedAt": "2026-11-26",
+      "matchType": "exact"
+    },
+    {
+      "gloss": "喜欢",
+      "pinyin": "xihuan",
+      "dictionaryLabel": "喜欢、愿意",
+      "dictionarySignId": 5433,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/xihuan.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5433",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%96%9C%E6%AC%A2",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手拇、食指弯曲，指尖朝颏部点两下，头同时微点两下。",
+      "actionPhases": [
+        "一手拇、食指弯曲，指尖朝颏部点两下，头同时微点两下。"
+      ]
+    },
+    {
+      "gloss": "帮忙",
+      "pinyin": "bangmang",
+      "dictionaryLabel": "帮助",
+      "dictionarySignId": 179,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/bangmang.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/179",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%B8%AE%E5%BF%99",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "双手斜伸，掌心向外，按动两下，表示给人帮助。\n（可根据实际决定手的朝向）",
+      "actionPhases": [
+        "双手斜伸，掌心向外，按动两下，表示给人帮助。"
+      ],
+      "reviewNote": "词典首条释义为「帮助」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。",
+      "dictionaryNote": "（可根据实际决定手的朝向）"
+    },
+    {
+      "gloss": "在哪里",
+      "pinyin": "zainali",
+      "dictionaryLabel": "什么、哪、哪里",
+      "dictionarySignId": 4452,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/zainali.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/4452",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%9C%A8%E5%93%AA%E9%87%8C",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "partial",
+      "actionDescription": "一手食指直立，掌心向外，左右晃动几下，面露疑问的表情。",
+      "actionPhases": [
+        "一手食指直立，掌心向外，左右晃动几下，面露疑问的表情。"
+      ],
+      "reviewNote": "词典首条释义为「什么、哪、哪里」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。"
+    },
+    {
+      "gloss": "多少钱",
+      "pinyin": "duoshaoqian",
+      "dictionaryLabel": "价格、金额、多少钱",
+      "dictionarySignId": 2535,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/duoshaoqian.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/2535",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%A4%9A%E5%B0%91%E9%92%B1",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "（一）左手拇、食指捏成圆形，虎口朝上；右手伸食指，敲一下左手拇指。\n（二）一手直立，掌心向内，五指张开，交替点动几下。",
+      "actionPhases": [
+        "左手拇、食指捏成圆形，虎口朝上；右手伸食指，敲一下左手拇指。",
+        "一手直立，掌心向内，五指张开，交替点动几下。"
+      ]
+    },
+    {
+      "gloss": "电话",
+      "pinyin": "dianhua",
+      "dictionaryLabel": "电话、电话机",
+      "dictionarySignId": 1254,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/dianhua.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/1254",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E7%94%B5%E8%AF%9D",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手伸拇、小指，拇指置于耳边，小指置于嘴前，如打电话状。既表示电话的名词意思，又表示打电话的意思。\n（可根据实际表示打电话的样子）",
+      "actionPhases": [
+        "一手伸拇、小指，拇指置于耳边，小指置于嘴前，如打电话状。既表示电话的名词意思，又表示打电话的意思。"
+      ],
+      "dictionaryNote": "（可根据实际表示打电话的样子）"
+    },
+    {
+      "gloss": "几点",
+      "pinyin": "jidian",
+      "dictionaryStatus": "not_found",
+      "dictionaryCandidates": [],
+      "dictionaryCheckedAt": "2026-11-26",
+      "dictionaryLabel": "时间 + 多少",
+      "composedFrom": [
+        {
+          "gloss": "时间",
+          "dictionaryLabel": "时间、时候、时机、时刻",
+          "signId": 4542,
+          "actionDescription": "左手侧立；右手伸拇、食指，拇指尖抵于左手掌心，食指向下转动。",
+          "imagePath": "images/jidian-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/4542"
+        },
+        {
+          "gloss": "多少",
+          "dictionaryLabel": "数、数量、数额、多少",
+          "signId": 4686,
+          "actionDescription": "一手直立，掌心向内，五指张开，交替点动几下；也用于表示多少（duōshao）的意思。·",
+          "imagePath": "images/jidian-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/4686"
+        }
+      ],
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E5%87%A0%E7%82%B9",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "actionDescription": "（一）时间：左手侧立；右手伸拇、食指，拇指尖抵于左手掌心，食指向下转动。\n（二）多少：一手直立，掌心向内，五指张开，交替点动几下；也用于表示多少（duōshao）的意思。·",
+      "actionPhases": [
+        "左手侧立；右手伸拇、食指，拇指尖抵于左手掌心，食指向下转动。",
+        "一手直立，掌心向内，五指张开，交替点动几下；也用于表示多少（duōshao）的意思。"
+      ],
+      "reviewNote": "站内无「几点」独立词条。以下说明由词典中「时间」「多少」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。"
+    },
+    {
+      "gloss": "今天",
+      "pinyin": "jintian",
+      "dictionaryLabel": "今天",
+      "dictionarySignId": 2746,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/jintian.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/2746",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BB%8A%E5%A4%A9",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "一手横伸，掌心向上，在腹前向下微动两下。",
+      "actionPhases": [
+        "一手横伸，掌心向上，在腹前向下微动两下。"
+      ]
+    },
+    {
+      "gloss": "明天",
+      "pinyin": "mingtian",
+      "dictionaryLabel": "明天",
+      "dictionarySignId": 3608,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/mingtian.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3608",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E6%98%8E%E5%A4%A9",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "头微偏，一手食指抵于太阳穴，然后向外移动，头转正，表示睡觉后过了一天，引申为明天。",
+      "actionPhases": [
+        "头微偏，一手食指抵于太阳穴，然后向外移动，头转正，表示睡觉后过了一天，引申为明天。"
+      ]
+    },
+    {
+      "gloss": "现在",
+      "pinyin": "xianzai",
+      "dictionaryLabel": "现在、如今、目前",
+      "dictionarySignId": 5486,
+      "dictionarySearchRank": 1,
+      "imagePath": "images/xianzai.jpg",
+      "imageUrl": "https://shouyulove.cn/signtrace/api/image/5486",
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E7%8E%B0%E5%9C%A8",
+      "dictionaryCheckedAt": "2026-11-26",
+      "descriptionSource": "dictionary_browser_checked",
+      "signerVerified": false,
+      "matchType": "exact",
+      "actionDescription": "双手横伸，掌心向上，在腹前同时向下微动两下。",
+      "actionPhases": [
+        "双手横伸，掌心向上，在腹前同时向下微动两下。"
+      ]
+    },
+    {
+      "gloss": "等一下",
+      "pinyin": "dengyixia",
+      "dictionaryStatus": "not_found",
+      "dictionaryCandidates": [],
+      "dictionaryCheckedAt": "2026-11-26",
+      "dictionaryLabel": "等 + 一会儿",
+      "composedFrom": [
+        {
+          "gloss": "等",
+          "dictionaryLabel": "等、等候",
+          "signId": 1173,
+          "actionDescription": "一手横伸，手背贴于颏部下方。\n（可根据实际表示等的动作）",
+          "imagePath": "images/dengyixia-1.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/1173"
+        },
+        {
+          "gloss": "一会儿",
+          "dictionaryLabel": "一会儿",
+          "signId": 5861,
+          "actionDescription": "一手拇、食指相捏，指尖朝上，左右微晃几下。",
+          "imagePath": "images/dengyixia-2.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/5861"
+        }
+      ],
+      "imagePath": null,
+      "imageUrl": null,
+      "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E7%AD%89%E4%B8%80%E4%B8%8B",
+      "descriptionSource": "composed_from_dictionary_entries",
+      "signerVerified": false,
+      "matchType": "composed",
+      "actionDescription": "（一）等：一手横伸，手背贴于颏部下方。\n（可根据实际表示等的动作）\n（二）一会儿：一手拇、食指相捏，指尖朝上，左右微晃几下。",
+      "actionPhases": [
+        "一手横伸，手背贴于颏部下方。",
+        "一手拇、食指相捏，指尖朝上，左右微晃几下。"
+      ],
+      "reviewNote": "站内无「等一下」独立词条。以下说明由词典中「等」「一会儿」两条释义按顺序拼合，非词典原文条目，属工程补录，需手语使用者核验。"
+    }
+  ]
+}

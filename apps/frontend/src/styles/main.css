@@ -1,0 +1,50 @@
+@import './tokens.css';
+@import './app.css';
+
+/* 词库、学习页和识别组件共享展示站的颜色、字体、边框和阴影。 */
+:root {
+  --panel: var(--surface); --panel-2: var(--surface-2); --panel-3: #dcdacf;
+  --text: var(--ink); --text-dim: var(--ink-2); --line-strong: var(--line);
+  --accent-deep: var(--ink); --accent-contrast: var(--accent-ink); --on-ink: var(--bg-elev);
+  --bg-rgb: 241 240 232; --panel-rgb: 255 253 242; --panel-2-rgb: 233 231 218;
+  --ink-rgb: 17 17 16; --accent-rgb: 255 221 0;
+  --signal: var(--alt); --signal-rgb: 255 59 31;
+  --ok: #235942; --ok-rgb: 35 89 66; --ok-soft: rgb(var(--ok-rgb) / .1);
+  --warn: #785100; --warn-rgb: 120 81 0; --warn-soft: #fff2b8;
+  --danger: #a62010; --danger-rgb: 166 32 16; --danger-soft: #ffe0d7;
+  --blue: var(--ink-2); --blue-rgb: 42 42 38; --blue-soft: var(--surface-2);
+  --radius: var(--radius-m); --radius-sm: var(--radius-s);
+  --r-xs: 0px; --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-pill: 0px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 26px;
+  --fs-micro: 11px; --fs-xs: var(--fz-xs); --fs-sm: var(--fz-sm); --fs-md: 15px;
+  --fs-lg: var(--fz-md); --fs-xl: 22px; --fs-2xl: 28px;
+  --shadow: var(--shadow-2); --shadow-sm: var(--shadow-1);
+  --mono: var(--font-mono); --serif: var(--font-display); --dur: var(--dur-1);
+}
+
+html, #app { height: 100%; min-height: 0; }
+body.app { height: 100dvh; min-height: 0; }
+.panel { position: relative; min-height: 0; overflow: hidden; border: 2px solid var(--line); background: var(--surface); }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 2px solid var(--line); }
+.panel-title { font: 600 14px var(--font-display); }
+.panel-body { padding: 16px; }
+.muted { color: var(--muted); } .dim { color: var(--ink-2); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 8px 15px;
+  border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-size: var(--fs-sm); font-weight: 600; white-space: nowrap; }
+.btn:hover { background: var(--surface-2); }
+.btn.primary { background: var(--accent); box-shadow: var(--shadow-1); }
+.btn.primary:hover { transform: translate(-1px,-1px); }
+.btn:active { transform: translate(1px,1px); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.ghost { background: transparent; } .btn.ghost:hover { background: var(--surface-2); }
+.btn.sm { padding: 5px 10px; font-size: 12px; }
+html[data-theme="brutal"] .badge { border-radius: 0; }
+.badge.danger { color: var(--danger); }
+.fade-enter-active, .fade-leave-active { transition: opacity var(--dur-1) ease; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+
+@media (max-height: 500px) {
+  .app .app-top { height: 44px; }
+  .app-top .brand-word small { display: none; }
+}
+

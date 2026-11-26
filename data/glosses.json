@@ -1,0 +1,535 @@
+{
+  "version": "1.0",
+  "note": "verified 全部为 false：这是候选词表，需手语使用者核验后才可置 true。channel 只是分类通道的初判，最终以上线时的实际样本为准。",
+  "items": [
+    {
+      "gloss": "医院",
+      "pinyin": "yiyuan",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "医疗机构；去医院就诊",
+      "usageContext": "表达就诊意图或询问医院位置时使用",
+      "channel": "static",
+      "assetId": "PH_HOSPITAL",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "医院"
+      }
+    },
+    {
+      "gloss": "医生",
+      "pinyin": "yisheng",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "看病的医生",
+      "usageContext": "询问医生位置、想找医生时使用",
+      "channel": "static",
+      "assetId": "PH_DOCTOR",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "person": "医生"
+      }
+    },
+    {
+      "gloss": "药",
+      "pinyin": "yao",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "药品；取药或用药",
+      "usageContext": "取药、问药怎么吃时使用",
+      "channel": "static",
+      "assetId": "PH_MEDICINE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "内科",
+      "pinyin": "neike",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "内科科室",
+      "usageContext": "挂号选科室、询问内科位置时使用",
+      "channel": "static",
+      "assetId": "PH_INTERNAL",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "department": "内科"
+      }
+    },
+    {
+      "gloss": "多少钱",
+      "pinyin": "duoshaoqian",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "询问费用",
+      "usageContext": "缴费、问价格时使用",
+      "channel": "static",
+      "assetId": "PH_PRICE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "厕所",
+      "pinyin": "cesuo",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "卫生间",
+      "usageContext": "询问卫生间位置时使用",
+      "channel": "static",
+      "assetId": "PH_TOILET",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "厕所"
+      }
+    },
+    {
+      "gloss": "挂号",
+      "pinyin": "guahao",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "门诊挂号",
+      "usageContext": "到院后办理挂号、询问挂号处时使用",
+      "channel": "dynamic",
+      "assetId": "PH_REGISTER",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "头疼",
+      "pinyin": "touteng",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "头部疼痛",
+      "usageContext": "向医生描述症状时使用",
+      "channel": "dynamic",
+      "assetId": "PH_HEADACHE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "symptom": "头疼"
+      }
+    },
+    {
+      "gloss": "发烧",
+      "pinyin": "fashao",
+      "scenes": [
+        "hospital"
+      ],
+      "meaning": "体温升高发热",
+      "usageContext": "向医生描述症状时使用",
+      "channel": "dynamic",
+      "assetId": "PH_FEVER",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "symptom": "发烧"
+      }
+    },
+    {
+      "gloss": "等一下",
+      "pinyin": "dengyixia",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "请稍等",
+      "usageContext": "需要对方等待、或自己需要时间表达时使用",
+      "channel": "dynamic",
+      "assetId": "PH_WAIT",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "教室",
+      "pinyin": "jiaoshi",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "上课的房间",
+      "usageContext": "找教室、问上课地点时使用",
+      "channel": "static",
+      "assetId": "PH_CLASSROOM",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "教室"
+      }
+    },
+    {
+      "gloss": "老师",
+      "pinyin": "laoshi",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "授课教师",
+      "usageContext": "找老师、联系老师时使用",
+      "channel": "static",
+      "assetId": "PH_TEACHER",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "person": "老师"
+      }
+    },
+    {
+      "gloss": "图书馆",
+      "pinyin": "tushuguan",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "学校图书馆",
+      "usageContext": "借书、自习、找图书馆时使用",
+      "channel": "static",
+      "assetId": "PH_LIBRARY",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "图书馆"
+      }
+    },
+    {
+      "gloss": "宿舍",
+      "pinyin": "sushe",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "学生宿舍",
+      "usageContext": "回宿舍、问宿舍位置时使用",
+      "channel": "static",
+      "assetId": "PH_DORM",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "宿舍"
+      }
+    },
+    {
+      "gloss": "食堂",
+      "pinyin": "shitang",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "就餐场所",
+      "usageContext": "问食堂位置、就餐时使用",
+      "channel": "static",
+      "assetId": "PH_CANTEEN",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "place": "食堂"
+      }
+    },
+    {
+      "gloss": "课程",
+      "pinyin": "kecheng",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "课程安排",
+      "usageContext": "询问课程、课表时使用",
+      "channel": "static",
+      "assetId": "PH_COURSE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {
+        "course": "课程"
+      }
+    },
+    {
+      "gloss": "电话",
+      "pinyin": "dianhua",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "电话号码、打电话",
+      "usageContext": "留联系方式、问电话时使用",
+      "channel": "static",
+      "assetId": "PH_PHONE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "上课",
+      "pinyin": "shangke",
+      "scenes": [
+        "campus"
+      ],
+      "meaning": "去上课",
+      "usageContext": "说明要去上课、问上课时间时使用",
+      "channel": "dynamic",
+      "assetId": "PH_CLASS",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "找",
+      "pinyin": "zhao",
+      "scenes": [
+        "campus",
+        "hospital"
+      ],
+      "meaning": "寻找某人或某地",
+      "usageContext": "找教室、找老师时使用",
+      "channel": "dynamic",
+      "assetId": "PH_FIND",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "几点",
+      "pinyin": "jidian",
+      "scenes": [
+        "campus",
+        "hospital"
+      ],
+      "meaning": "询问时间",
+      "usageContext": "问上课时间、门诊时间时使用",
+      "channel": "dynamic",
+      "assetId": "PH_TIME",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "谢谢",
+      "pinyin": "xiexie",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "表示感谢",
+      "usageContext": "沟通结束时使用",
+      "channel": "static",
+      "assetId": "PH_THANKS",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "帮忙",
+      "pinyin": "bangmang",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "请求帮助",
+      "usageContext": "需要现场工作人员协助时使用",
+      "channel": "static",
+      "assetId": "PH_HELP",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "在哪里",
+      "pinyin": "zainali",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "询问位置",
+      "usageContext": "找地点、找科室、找教室时使用",
+      "channel": "static",
+      "assetId": "PH_WHERE",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "可以吗",
+      "pinyin": "keyima",
+      "scenes": [
+        "hospital",
+        "campus"
+      ],
+      "meaning": "询问是否允许",
+      "usageContext": "请求许可、确认是否可以时使用",
+      "channel": "dynamic",
+      "assetId": "PH_OKAY",
+      "source": "candidate_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "我",
+      "pinyin": "wo",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "说话人自己",
+      "usageContext": "自我介绍、表达自己的需求时使用",
+      "channel": "static",
+      "assetId": "PH_ME",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "你",
+      "pinyin": "ni",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "对话对方",
+      "usageContext": "称呼对方时使用",
+      "channel": "static",
+      "assetId": "PH_YOU",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "来",
+      "pinyin": "lai",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "朝说话人方向移动",
+      "usageContext": "招呼对方过来、表示自己来了",
+      "channel": "dynamic",
+      "assetId": "PH_COME",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "去",
+      "pinyin": "qu",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "离开说话人方向移动",
+      "usageContext": "表示自己要去某处",
+      "channel": "dynamic",
+      "assetId": "PH_GO",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "你好",
+      "pinyin": "nihao",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "见面问候",
+      "usageContext": "打招呼、开启对话时使用",
+      "channel": "dynamic",
+      "assetId": "PH_HELLO",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "你们好",
+      "pinyin": "nimenhao",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "对多人的问候",
+      "usageContext": "面对两三人打招呼时使用",
+      "channel": "dynamic",
+      "assetId": "PH_HELLO_PL",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "大家好",
+      "pinyin": "dajiahao",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "面向众人的问候",
+      "usageContext": "上台或集体场合开场时使用",
+      "channel": "dynamic",
+      "assetId": "PH_HELLO_ALL",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "早上好",
+      "pinyin": "zaoshanghao",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "早晨的问候",
+      "usageContext": "上午见面打招呼时使用",
+      "channel": "dynamic",
+      "assetId": "PH_MORNING",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    },
+    {
+      "gloss": "爱",
+      "pinyin": "ai",
+      "scenes": [
+        "greeting"
+      ],
+      "meaning": "喜爱、爱",
+      "usageContext": "表达喜欢或爱意时使用",
+      "channel": "dynamic",
+      "assetId": "PH_LOVE",
+      "source": "user_list_v1",
+      "verified": false,
+      "reviewer": null,
+      "slots": {}
+    }
+  ]
+}

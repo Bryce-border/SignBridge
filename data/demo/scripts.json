@@ -1,0 +1,239 @@
+{
+  "version": "1.0",
+  "note": "全部样例的 source 都是 demo，UI 会显示「演示样例（非实时）」。这些不是真实识别结果，也不允许被描述为真实识别结果。",
+  "scripts": [
+    {
+      "id": "demo_a1_hospital",
+      "act": 1,
+      "title": "第一幕：看见手势",
+      "description": "单个高频词「医院」，来源为实时分类器，用于对照真实识别链路。",
+      "expect": "Gloss 列表出现「医院」，来源徽标显示实时识别；右侧给出自然语言。",
+      "scene": "hospital",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "static",
+        "source": "mediapipe_classifier",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "医院",
+            "confidence": 0.92
+          }
+        ],
+        "timestamp": 1794100000000,
+        "modelMeta": {
+          "modelId": "template-knn-v1",
+          "frames": 22
+        }
+      }
+    },
+    {
+      "id": "demo_a2_ambiguous",
+      "act": 2,
+      "title": "第二幕：一个 Gloss，两种解释",
+      "description": "只有「在哪里」，医院场景下可能是问药房，也可能是问挂号处，证据不足。",
+      "expect": "Agent 不猜，给出两个候选并请求确认；确认后译文才落定。",
+      "scene": "hospital",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "在哪里",
+            "confidence": 0.83
+          }
+        ],
+        "timestamp": 1794100001000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_a2_switch_scene",
+      "act": 2,
+      "title": "第二幕：同一个词，换到校园",
+      "description": "完全相同的 Gloss「在哪里」，切到校园场景后检索到的是教学楼导视知识。",
+      "expect": "同一个输入，场景切换后命中的知识条目和译文都变化。",
+      "scene": "campus",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "在哪里",
+            "confidence": 0.81
+          }
+        ],
+        "timestamp": 1794100002000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_a2_low_conf",
+      "act": 2,
+      "title": "第二幕：置信度不够时不硬翻",
+      "description": "识别分数只有 0.41，低于阈值，系统必须停下来问，而不是给出一个确定答案。",
+      "expect": "状态变为待确认，候选按分数排序，确认后才输出译文。",
+      "scene": "hospital",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "uncertain",
+        "glossSequence": [
+          {
+            "gloss": "药",
+            "confidence": 0.41
+          }
+        ],
+        "timestamp": 1794100003000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_a2_dept",
+      "act": 2,
+      "title": "第二幕：先把科室定下来",
+      "description": "单独比「内科」，Agent 把 department=内科 写进会话上下文，为下一轮的省略句做准备。",
+      "expect": "上下文面板出现 department=内科；这一句本身不需要确认。",
+      "scene": "hospital",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "内科",
+            "confidence": 0.9
+          }
+        ],
+        "timestamp": 1794100003500,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_a2_ellipsis",
+      "act": 2,
+      "title": "第二幕：省略主语的连续对话",
+      "description": "只比了「挂号」，但上一轮已经确认了内科，Agent 应从上下文补全科室。",
+      "expect": "译文包含「内科」，且 contextUsed 里能看到 department 槽位。",
+      "scene": "hospital",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "挂号",
+            "confidence": 0.9
+          }
+        ],
+        "timestamp": 1794100004000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_a3_text_hospital",
+      "act": 3,
+      "title": "第三幕：普通话说给听障者看",
+      "description": "健听一方输入普通话，Agent 拆出代词、动词与名词，按语序播放。",
+      "expect": "SignPlan 状态为 complete，依次播放「我」「去」「医院」「挂号」占位卡，并标注未核验。",
+      "scene": "hospital",
+      "kind": "text",
+      "text": "我想去医院挂号"
+    },
+    {
+      "id": "demo_a3_text_unsupported",
+      "act": 3,
+      "title": "第三幕：没有素材就明说没有",
+      "description": "「借书」不在素材库中，系统应当明确说明不支持，而不是编一个动作出来。",
+      "expect": "SignPlan 状态为 partial 或 unsupported，列出缺失概念，不播放替代动作。",
+      "scene": "campus",
+      "kind": "text",
+      "text": "我想去图书馆借书"
+    },
+    {
+      "id": "demo_g_hello",
+      "act": 1,
+      "title": "问候：你好",
+      "description": "单个问候词「你好」，走完整语义链路。",
+      "expect": "Gloss 出现「你好」，右侧给出「你好。」，并命中打招呼的常识条目。",
+      "scene": "greeting",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "你好",
+            "confidence": 0.9
+          }
+        ],
+        "timestamp": 1794100009000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_g_all",
+      "act": 1,
+      "title": "问候：大家好",
+      "description": "面向一群人的问候，措辞会和单人对人说不同。",
+      "expect": "译文为「大家好。」，依据是「对一个人和一群人的区别」。",
+      "scene": "greeting",
+      "kind": "sign",
+      "recognition": {
+        "recognitionMode": "demo",
+        "source": "demo",
+        "status": "success",
+        "glossSequence": [
+          {
+            "gloss": "大家好",
+            "confidence": 0.88
+          }
+        ],
+        "timestamp": 1794100009000,
+        "modelMeta": {
+          "modelId": "demo-script"
+        }
+      }
+    },
+    {
+      "id": "demo_g_love",
+      "act": 3,
+      "title": "反向：我爱你",
+      "description": "普通话三个词拆成三个概念，逐个播放占位卡。",
+      "expect": "SignPlan 为 complete，动作依次为 我 → 爱 → 你。",
+      "scene": "greeting",
+      "kind": "text",
+      "text": "我爱你"
+    },
+    {
+      "id": "demo_g_morning",
+      "act": 3,
+      "title": "反向：早上好",
+      "description": "带时间的问候，素材库里有对应词条。",
+      "expect": "SignPlan 为 complete，动作只有「早上好」。",
+      "scene": "greeting",
+      "kind": "text",
+      "text": "早上好"
+    }
+  ]
+}
