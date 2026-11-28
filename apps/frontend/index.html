@@ -9,17 +9,8 @@
       content="SignBridge 灵语桥 —— 让 AI 不只看见手势，更理解表达。面向听障人士与健听一方的双向沟通工具。"
     />
     <title>SignBridge 灵语桥 · 双向沟通</title>
-    <script>
-      // 展示页只在本地存在时才接管首页；仓库不包含 showcase 时直接进沟通页。
-      if (location.pathname === '/' || location.pathname === '/index.html') {
-        var target = '/showcase/index.html' + location.search + location.hash;
-        fetch(target, { method: 'HEAD' })
-          .then(function (res) { location.replace(res.ok ? target : '/app'); })
-          .catch(function () { location.replace('/app'); });
-      }
-    </script>
   </head>
-  <body class="app grain">
+  <body class="grain">
     <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

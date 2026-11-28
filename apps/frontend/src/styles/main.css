@@ -1,5 +1,7 @@
+@import '@fontsource/archivo-black/latin-400.css';
+@import '@fontsource/fraunces/latin-400.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
 @import './tokens.css';
-@import './app.css';
 
 /* 词库、学习页和识别组件共享展示站的颜色、字体、边框和阴影。 */
 :root {
@@ -23,7 +25,6 @@
 }
 
 html, #app { height: 100%; min-height: 0; }
-body.app { height: 100dvh; min-height: 0; }
 .panel { position: relative; min-height: 0; overflow: hidden; border: 2px solid var(--line); background: var(--surface); }
 .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 16px; border-bottom: 2px solid var(--line); }
 .panel-title { font: 600 14px var(--font-display); }
@@ -44,7 +45,7 @@ html[data-theme="brutal"] .badge { border-radius: 0; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
 @media (max-height: 500px) {
-  .app .app-top { height: 44px; }
+  .shell .app-top { height: 44px; }
   .app-top .brand-word small { display: none; }
 }
 
