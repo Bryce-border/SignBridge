@@ -2,6 +2,7 @@ import type { Scene, RecognitionResult } from '@signbridge/shared';
 import type { SqliteDb } from './db/types';
 import { newId } from './util/id';
 import { ensureContext } from './context/contextManager';
+import { AgentError } from './errors';
 
 export interface SessionRow {
   id: string;
@@ -25,19 +26,35 @@ export function getSession(db: SqliteDb, sessionId: string): SessionRow | undefi
   return db.prepare('SELECT * FROM sessions WHERE id = ?').get(sessionId) as SessionRow | undefined;
 }
 
+export function deleteSession(db: SqliteDb, sessionId: string, clientId: string): void {
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    const deleted = db.prepare('DELETE FROM sessions WHERE id = ? AND client_id = ?').run(sessionId, clientId);
+    if (!deleted.changes) throw new AgentError('SESSION_NOT_FOUND');
+    // 其他会话数据通过外键级联删除；这两张历史表没有会话外键。
+    db.prepare('DELETE FROM recognition_events WHERE session_id = ?').run(sessionId);
+    db.prepare('DELETE FROM translation_results WHERE session_id = ?').run(sessionId);
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
+}
+
 export function recordRecognition(db: SqliteDb, rec: RecognitionResult): void {
-  db.prepare(
+  const result = db.prepare(
     `INSERT INTO recognition_events (id, session_id, mode, source, status, gloss_json, ts)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+     SELECT ?, id, ?, ?, ?, ?, ? FROM sessions WHERE id = ?`,
   ).run(
     newId('r'),
-    rec.sessionId,
     rec.recognitionMode,
     rec.source,
     rec.status,
     JSON.stringify(rec.glossSequence),
     rec.timestamp,
+    rec.sessionId,
   );
+  if (!result.changes) throw new AgentError('SESSION_NOT_FOUND');
 }
 
 export function persistTranslation(
@@ -48,17 +65,18 @@ export function persistTranslation(
   output: unknown,
   needsConfirmation: boolean,
 ): void {
-  db.prepare(
+  const result = db.prepare(
     `INSERT INTO translation_results (id, session_id, direction, trace_id, output_json, needs_confirmation)
-     VALUES (?, ?, ?, ?, ?, ?)`,
+     SELECT ?, id, ?, ?, ?, ? FROM sessions WHERE id = ?`,
   ).run(
     newId('tr'),
-    sessionId,
     direction,
     traceId,
     JSON.stringify(output),
     needsConfirmation ? 1 : 0,
+    sessionId,
   );
+  if (!result.changes) throw new AgentError('SESSION_NOT_FOUND');
 }
 
 export interface ResetCounts {

@@ -2,10 +2,12 @@ import type { ExecutionStep, ModelCall, TurnExecution } from '@signbridge/shared
 import { modelCall, summarizeUsage } from '@signbridge/shared';
 import type { SqliteDb } from './db/types';
 import type { AgentDeps, ReasoningRequest } from './types';
+import { AgentError } from './errors';
 
 export function recordExecution(db: SqliteDb, sessionId: string, traceId: string, kind: 'step' | 'call' | 'dictionary', value: unknown) {
-  db.prepare('INSERT INTO execution_events(session_id, trace_id, kind, payload) VALUES (?,?,?,?)')
-    .run(sessionId, traceId, kind, JSON.stringify(value));
+  const result = db.prepare('INSERT INTO execution_events(session_id, trace_id, kind, payload) SELECT id, ?, ?, ? FROM sessions WHERE id = ?')
+    .run(traceId, kind, JSON.stringify(value), sessionId);
+  if (!result.changes) throw new AgentError('SESSION_NOT_FOUND');
 }
 
 export function linkVisionTurn(db: SqliteDb, sessionId: string, group: string, traceId: string) {

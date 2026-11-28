@@ -23,6 +23,7 @@ export const useSessionStore = defineStore('session', () => {
   const snapshot = ref<SessionSnapshot | null>(null);
   const ready = ref(false);
   const switching = ref(false);
+  const deletingId = ref<string | null>(null);
   const revision = ref(0);
   const error = ref<string | null>(null);
   const history = ref<SessionHistoryItem[]>([]);
@@ -85,21 +86,27 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
+  async function newTranscript(sceneToUse: Scene) {
+    const client = browserId();
+    const created = await api.createSession(sceneToUse, client);
+    return api.getTranscript(created.sessionId, client);
+  }
+
+  async function loadTranscript(id: string) {
+    const requests = pendingTurns.get(id);
+    if (requests) await Promise.allSettled([...requests]);
+    return api.getTranscript(id, browserId());
+  }
+
   async function create(sceneToUse: Scene = 'general') {
-    return activate(async () => {
-      const client = browserId();
-      const created = await api.createSession(sceneToUse, client);
-      return api.getTranscript(created.sessionId, client);
-    });
+    if (deletingId.value) return false;
+    return activate(() => newTranscript(sceneToUse));
   }
 
   async function open(id: string) {
+    if (deletingId.value) return false;
     if (sessionId.value === id && !switching.value) return true;
-    return activate(async () => {
-      const requests = pendingTurns.get(id);
-      if (requests) await Promise.allSettled([...requests]);
-      return api.getTranscript(id, browserId());
-    });
+    return activate(() => loadTranscript(id));
   }
 
   async function doInit() {
@@ -175,6 +182,45 @@ export const useSessionStore = defineStore('session', () => {
     scene.value = snap.scene;
   }
 
+  async function remove(id: string) {
+    if (deletingId.value || switching.value) return;
+    deletingId.value = id;
+    const current = sessionId.value === id;
+    if (current) switching.value = true;
+    try {
+      const turns = pendingTurns.get(id);
+      if (turns) await Promise.allSettled([...turns]);
+      try {
+        await api.deleteSession(id, browserId());
+      } catch (err) {
+        // 另一标签页已经删除时，以服务端状态为准。
+        if (!(err instanceof ApiRequestError && err.status === 404 && err.code === 'SESSION_NOT_FOUND')) throw err;
+      }
+      ++listing;
+      history.value = history.value.filter((item) => item.sessionId !== id);
+      if (current) {
+        revision.value++;
+        sessionId.value = null;
+        snapshot.value = null;
+        conversation.reset();
+        trace.reset();
+        ready.value = false;
+        if (localStorage.getItem(STORAGE_KEY) === id) localStorage.removeItem(STORAGE_KEY);
+      }
+      await refreshHistory();
+      if (current) {
+        const next = history.value[0];
+        await activate(() => next ? loadTranscript(next.sessionId) : newTranscript('general'));
+      }
+    } catch (err) {
+      if (current && !sessionId.value) bootPromise = null;
+      throw err;
+    } finally {
+      deletingId.value = null;
+      if (current) switching.value = false;
+    }
+  }
+
   async function reset() {
     const id = sessionId.value;
     if (!id) return create();
@@ -183,7 +229,7 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   return {
-    sessionId, scene, snapshot, ready, error, history, historyError, switching, revision,
-    init, create, open, trackTurn, refresh, refreshHistory, refreshExecution, setScene, reset, hardReset: create,
+    sessionId, scene, snapshot, ready, error, history, historyError, switching, deletingId, revision,
+    init, create, open, remove, trackTurn, refresh, refreshHistory, refreshExecution, setScene, reset, hardReset: create,
   };
 });

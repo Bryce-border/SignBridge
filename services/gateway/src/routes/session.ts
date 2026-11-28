@@ -13,6 +13,7 @@ import type {
 import {
   AgentError,
   createSession,
+  deleteSession,
   getSession,
   readContext,
   recentTurns,
@@ -136,6 +137,13 @@ export async function registerSessionRoutes(app: FastifyInstance, ctx: Pick<Rout
   app.get('/api/session/:id', async (req): Promise<SessionSnapshot> => {
     const { id } = req.params as { id: string };
     return snapshot(ctx, id);
+  });
+
+  app.delete('/api/session/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const { clientId } = ownerSchema.parse(req.query);
+    deleteSession(ctx.db, id, clientId);
+    return reply.code(204).send();
   });
 
   app.patch('/api/session/:id', async (req): Promise<SessionSnapshot> => {

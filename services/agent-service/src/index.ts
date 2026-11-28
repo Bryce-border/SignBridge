@@ -7,6 +7,7 @@ export type { SqliteDb, SqliteStatement } from './db/types';
 export { migrate, integrityCheck, SCHEMA_VERSION } from './db/schema';
 export { seedDatabase } from './db/seed';
 export { loadData } from './data/loadData';
+export { createDictionaryAction, indexDictionaryTerms } from './translation/dictionaryPlanner';
 export type {
   DataBundle,
   GlossRecord,
@@ -23,6 +24,7 @@ export { createMockProvider } from './llm/providers/mock';
 export { AgentError } from './errors';
 export {
   createSession,
+  deleteSession,
   getSession,
   recordRecognition,
   persistTranslation,
