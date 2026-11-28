@@ -15,7 +15,7 @@
     "build": "npm --workspace @signbridge/frontend run build",
     "start": "npm --workspace @signbridge/gateway run start",
     "test": "node scripts/run-tests.mjs",
-    "typecheck": "tsc -p services/gateway/tsconfig.json --noEmit && tsc -p services/agent-service/tsconfig.json --noEmit && tsc -p tsconfig.tools.json",
+    "typecheck": "npm --workspace @signbridge/frontend run typecheck && tsc -p services/gateway/tsconfig.json --noEmit && tsc -p services/agent-service/tsconfig.json --noEmit && tsc -p tsconfig.tools.json",
     "setup:cv": "node scripts/copy-mediapipe.mjs",
     "validate:data": "node scripts/validate-data.mjs",
     "calibrate": "node --import tsx scripts/calibrate.ts",
@@ -23,7 +23,8 @@
     "agent:serve": "npm --workspace @signbridge/agent-service run serve",
     "import:external": "node --import tsx scripts/import-external.ts",
     "csl:prepare": "node scripts/csl/prepare.mjs",
-    "csl:evaluate": "node scripts/csl/evaluate.mjs"
+    "csl:evaluate": "node scripts/csl/evaluate.mjs",
+    "csl:targets": "node scripts/csl/target_words.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
