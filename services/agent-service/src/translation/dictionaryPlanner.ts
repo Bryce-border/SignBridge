@@ -14,16 +14,20 @@ interface DictionaryTerm {
 
 const IGNORED_CHARACTERS = /[\s，。！？、,.!?；;：:"'“”‘’（）()【】\[\]{}]/u;
 
-function termsFor(dictionary: SignDictionaryRecord[]): DictionaryTerm[] {
-  return dictionary.flatMap((entry) => [
-    entry.gloss,
-    ...entry.aliases,
-  ].filter(Boolean).map((term) => ({ entry, term, fromComponent: false })).concat(
-    (entry.composedFrom ?? [])
-      .map((part) => part.gloss)
-      .filter(Boolean)
-      .map((term) => ({ entry, term, fromComponent: true })),
-  ));
+export function indexDictionaryTerms(dictionary: SignDictionaryRecord[]): Map<string, DictionaryTerm> {
+  const terms = new Map<string, DictionaryTerm>();
+  for (const entry of dictionary) {
+    for (const term of [entry.gloss, ...entry.aliases]) {
+      if (term && !terms.has(term)) terms.set(term, { entry, term, fromComponent: false });
+    }
+  }
+  // 同名组成词沿用独立词条的动作图、动作说明及消歧规则。
+  for (const entry of dictionary) {
+    for (const { gloss: term } of entry.composedFrom ?? []) {
+      if (term && !terms.has(term)) terms.set(term, { entry, term, fromComponent: true });
+    }
+  }
+  return terms;
 }
 
 export function createDictionaryAction(
@@ -77,10 +81,7 @@ export function planDictionarySequence(
   dictionary: SignDictionaryRecord[],
 ): DictionaryPlan {
   const characters = Array.from(text).filter((character) => !IGNORED_CHARACTERS.test(character));
-  const terms = termsFor(dictionary).sort((left, right) => {
-    if (left.term.length !== right.term.length) return right.term.length - left.term.length;
-    return Number(left.fromComponent) - Number(right.fromComponent);
-  });
+  const terms = [...indexDictionaryTerms(dictionary).values()].sort((left, right) => right.term.length - left.term.length);
   const actions: SignDictionaryAction[] = [];
   const unmatched: string[] = [];
   let unmatchedBuffer = '';

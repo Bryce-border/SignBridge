@@ -132,6 +132,54 @@ if (signDictionaryFile.note && !signDictionaryFile.note.includes(`${dictionaryKi
   errors.push('daily-50.json 来源说明中的拼合词数量与实际数据不一致');
 }
 
+// ---------- 扩充词库 core.json ----------
+const coreFile = readJson('data/sign-dictionary/core.json', { items: [] });
+const coreItems = coreFile.items ?? [];
+const coreGlosses = new Set();
+const coreCategories = new Set();
+const VALID_CATEGORIES = new Set([
+  'hospital', 'campus', 'time', 'people', 'food',
+  'shopping', 'transport', 'admin', 'emotion', 'verbs',
+]);
+
+for (const item of coreItems) {
+  if (!item.gloss) {
+    errors.push('core.json 存在空词条');
+    continue;
+  }
+  if (coreGlosses.has(item.gloss)) errors.push(`core.json 词条重复：${item.gloss}`);
+  coreGlosses.add(item.gloss);
+  if (dictionaryGlosses.has(item.gloss)) {
+    errors.push(`core.json 与 daily-50.json 词条重复：${item.gloss}（daily-50 优先，core 里应去掉）`);
+  }
+  if (item.matchType !== 'exact') {
+    errors.push(`core.json 只收录精确匹配的词条，「${item.gloss}」为 ${item.matchType}`);
+  }
+  if (!item.actionDescription?.trim()) {
+    errors.push(`core.json 词条「${item.gloss}」缺少动作说明`);
+  }
+  if (!Array.isArray(item.actionPhases) || item.actionPhases.length === 0) {
+    errors.push(`core.json 词条「${item.gloss}」缺少 actionPhases`);
+  }
+  if (!VALID_CATEGORIES.has(item.category)) {
+    errors.push(`core.json 词条「${item.gloss}」场景分类非法：${item.category}`);
+  } else {
+    coreCategories.add(item.category);
+  }
+  if (item.imagePath) {
+    validateDictionaryImage(item.imagePath, item.gloss);
+  } else {
+    warns.push(`core.json 词条「${item.gloss}」没有配图`);
+  }
+  if (item.signerVerified === true) {
+    errors.push(`core.json 词条「${item.gloss}」不应标为已核验（自动采集）`);
+  }
+}
+
+if (coreItems.length > 0 && !coreFile.source?.name) {
+  errors.push('core.json 缺少词典来源信息');
+}
+
 for (const a of assets) {
   if (!a.id) errors.push('assets.json 存在空 id');
   if (assetIds.has(a.id)) errors.push(`素材 id 重复：${a.id}`);

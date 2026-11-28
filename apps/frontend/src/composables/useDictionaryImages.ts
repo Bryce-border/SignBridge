@@ -26,14 +26,19 @@ export function useDictionaryImages() {
     if (pending) return pending;
     pending = (async () => {
       try {
-        const res = await api.signDictionary();
+        const res = await api.signDictionaryIndex();
         const map: Record<string, GlossImage[]> = {};
+        const components: Record<string, GlossImage[]> = {};
         for (const item of res.items) {
           if (item.composedFrom?.length) {
             const parts: GlossImage[] = [];
             for (const part of item.composedFrom) {
               const src = dictionaryImageUrl(part.imagePath);
-              if (src) parts.push({ src, label: part.gloss });
+              if (src) {
+                const picture = { src, label: part.gloss };
+                parts.push(picture);
+                components[part.gloss] ??= [picture];
+              }
             }
             if (parts.length) map[item.gloss] = parts;
           } else {
@@ -41,7 +46,7 @@ export function useDictionaryImages() {
             if (src) map[item.gloss] = [{ src, label: item.gloss }];
           }
         }
-        images.value = map;
+        images.value = { ...components, ...map };
       } catch {
         /* 静默降级 */
       }

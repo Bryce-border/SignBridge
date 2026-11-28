@@ -20,6 +20,16 @@ import type {
   TextToSignResponse,
 } from '@signbridge/shared';
 
+export interface VideoRecognitionResponse {
+  status: 'success' | 'uncertain' | 'unavailable';
+  modelId: string;
+  visionGroup: string;
+  glosses: string[];
+  frames: number;
+  seconds: number | null;
+  notice?: string;
+}
+
 export class ApiRequestError extends Error {
   code: string;
   status: number;
@@ -54,6 +64,7 @@ export interface SignDictionaryItem {
   imagePath: string | null;
   composedFrom: SignDictionaryPart[] | null;
   matchType: 'exact' | 'partial' | 'composed' | 'candidate_entry' | null;
+  category: string | null;
   dictionaryStatus: 'not_found' | 'needs_review' | null;
   dictionaryCandidates: string[];
   dictionaryNote: string | null;
@@ -77,14 +88,29 @@ export interface SignDictionaryResponse {
     note: string;
   };
   query: string;
+  category: string | null;
+  categories: Array<{ key: string; count: number }>;
+  /** 未筛选的词库总量，与 total（当前筛选结果数）区分开 */
+  libraryTotal: number;
+  total: number;
   count: number;
+  offset: number;
+  hasMore: boolean;
   items: SignDictionaryItem[];
+}
+
+/** 轻量索引：对话里给识别词配图用，只含配图需要的字段 */
+export interface SignDictionaryIndexEntry {
+  gloss: string;
+  aliases: string[];
+  imagePath: string | null;
+  composedFrom?: Array<{ gloss: string; imagePath: string | null }> | null;
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, {
     ...init,
-    headers: { 'content-type': 'application/json', ...(init?.headers ?? {}) },
+    headers: { ...(init?.body ? { 'content-type': 'application/json' } : {}), ...(init?.headers ?? {}) },
   });
 
   const text = await res.text();
@@ -119,6 +145,9 @@ export const api = {
 
   listSessions: (clientId: string) =>
     request<SessionHistoryItem[]>(`/api/session/history?clientId=${encodeURIComponent(clientId)}`),
+
+  deleteSession: (id: string, clientId: string) =>
+    request<void>(`/api/session/${encodeURIComponent(id)}?clientId=${encodeURIComponent(clientId)}`, { method: 'DELETE' }),
 
   claimSession: (id: string, clientId: string) =>
     request<{ sessionId: string }>(`/api/session/${encodeURIComponent(id)}/claim`, {
@@ -162,6 +191,12 @@ export const api = {
       signal,
     }),
 
+  recognizeVideo: (sessionId: string, video: Blob, visionGroup?: string, signal?: AbortSignal) =>
+    request<VideoRecognitionResponse>(
+      `/api/translation/recognize-video?sessionId=${encodeURIComponent(sessionId)}${visionGroup ? `&visionGroup=${encodeURIComponent(visionGroup)}` : ''}`,
+      { method: 'POST', headers: { 'content-type': 'application/octet-stream' }, body: video, signal },
+    ),
+
   confirm: (sessionId: string, text: string, replyTo?: string) =>
     request<ConversationMessageResponse>('/api/conversation/message', {
       method: 'POST',
@@ -172,8 +207,18 @@ export const api = {
 
   assets: () => request<{ assets: SignAsset[] }>('/api/assets'),
 
-  signDictionary: (query = '') =>
-    request<SignDictionaryResponse>(`/api/sign-dictionary?q=${encodeURIComponent(query)}`),
+  signDictionary: (params: { q?: string; category?: string; limit?: number; offset?: number } = {}) => {
+    const search = new URLSearchParams();
+    if (params.q) search.set('q', params.q);
+    if (params.category) search.set('category', params.category);
+    if (params.limit !== undefined) search.set('limit', String(params.limit));
+    if (params.offset !== undefined) search.set('offset', String(params.offset));
+    const qs = search.toString();
+    return request<SignDictionaryResponse>(`/api/sign-dictionary${qs ? `?${qs}` : ''}`);
+  },
+
+  signDictionaryIndex: () =>
+    request<{ count: number; items: SignDictionaryIndexEntry[] }>('/api/sign-dictionary/index'),
 
   saveRecordings: (payload: SaveRecordingsRequest) =>
     request<SaveRecordingsResponse>('/api/recordings', {

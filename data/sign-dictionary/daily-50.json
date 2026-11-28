@@ -10,7 +10,7 @@
     "checkedAt": "2026-11-26",
     "imageLocalDir": "images/"
   },
-  "note": "50 个词项为演示用候选集。动作说明与线描图于 2026-11-26 逐个在 SignTrace · 以手寻语 站点搜索并取首条结果录入，线描图已下载到本目录 images/ 下（imagePath 为相对路径）。50 条有动作说明，其中 6 条为词条拼合（matchType=composed，composedFrom 记录各部件来源）、1 条取词典备选条目（candidate_entry）；其余为词典原文（exact）或基词释义（partial）。所有词条仍待手语使用者核验。",
+  "note": "50 个词项为演示用候选集。动作说明与线描图于 2026-11-26 逐个在 SignTrace · 以手寻语 站点搜索并取首条结果录入，线描图已下载到本目录 images/ 下（imagePath 为相对路径）。50 条有动作说明，其中 7 条为词条拼合（matchType=composed，composedFrom 记录各部件来源）、1 条取词典备选条目（candidate_entry）；其余为词典原文（exact）或基词释义（partial）。所有词条仍待手语使用者核验。",
   "items": [
     {
       "gloss": "我",
@@ -778,22 +778,48 @@
     {
       "gloss": "你们好",
       "pinyin": "nimenhao",
-      "dictionaryLabel": "你们",
-      "dictionarySignId": 3755,
-      "dictionarySearchRank": 1,
-      "imagePath": "images/nimenhao.jpg",
-      "imageUrl": "https://shouyulove.cn/signtrace/api/image/3755",
+      "dictionaryLabel": "你们 + 好",
+      "dictionarySignId": null,
+      "dictionarySearchRank": null,
+      "imagePath": null,
+      "imageUrl": null,
       "entryUrl": "https://shouyulove.cn/signtrace/vocab?q=%E4%BD%A0%E4%BB%AC%E5%A5%BD",
       "dictionaryCheckedAt": "2026-11-26",
-      "descriptionSource": "dictionary_browser_checked",
+      "descriptionSource": "composed_from_dictionary_entries",
       "signerVerified": false,
-      "matchType": "partial",
-      "actionDescription": "（一）一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。",
+      "matchType": "composed",
+      "actionDescription": "（一）一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。\n（三）一手伸拇指，面露赞赏的表情。",
       "actionPhases": [
         "一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。",
-        "一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。"
+        "一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。",
+        "一手伸拇指，面露赞赏的表情。"
       ],
-      "reviewNote": "词典首条释义为「你们」，是该词组的基词；整词打法（如叠加成分或表情）尚待核验。"
+      "reviewNote": "演示词组按词典的「你们」「好」两条顺序拼合。整词打法待手语使用者核验。",
+      "sharedPrefixWith": "你们",
+      "distinguishingPhaseStart": 3,
+      "confusableWith": [
+        "你好",
+        "你们",
+        "好"
+      ],
+      "composedFrom": [
+        {
+          "gloss": "你们",
+          "dictionaryLabel": "你们",
+          "signId": 3755,
+          "actionDescription": "（一）一手伸食指，手背向上（或一手平伸，掌心向上），指向对方。\n（二）一手横伸，掌心向下，顺时针平行转动半圈，眼睛同时看向对方。",
+          "imagePath": "images/nimenhao.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/3755"
+        },
+        {
+          "gloss": "好",
+          "dictionaryLabel": "好",
+          "signId": 2138,
+          "actionDescription": "一手伸拇指，面露赞赏的表情。",
+          "imagePath": "images/hao.jpg",
+          "imageUrl": "https://shouyulove.cn/signtrace/api/image/2138"
+        }
+      ]
     },
     {
       "gloss": "大家好",

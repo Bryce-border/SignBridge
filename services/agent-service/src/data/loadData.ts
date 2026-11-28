@@ -71,6 +71,8 @@ export interface SignDictionaryRecord {
   imagePath: string | null;
   composedFrom: SignDictionaryPart[] | null;
   matchType: string | null;
+  /** 词条的适用场景分组，如 hospital / campus / food */
+  category: string | null;
   dictionaryStatus: string | null;
   dictionaryCandidates: string[];
   dictionaryNote: string | null;
@@ -121,22 +123,36 @@ export function loadData(root: string): DataBundle {
     slots: it.slots ?? {},
   }));
 
-  const dictionaryFile = readJson<{ source: SignDictionarySource; note?: string; items: any[] }>(
+  const emptySource: SignDictionarySource = {
+    name: 'unknown',
+    url: '',
+    lookupUrlPrefix: '',
+    dictionaryAttribution: '',
+    accessedAt: '',
+    note: '',
+  };
+  // daily-50 是人工核过的小集合，core 是放大的通用词库；同名词条以 daily-50 为准
+  const curatedFile = readJson<{ source: SignDictionarySource; note?: string; items: any[] }>(
     join(dataDir, 'sign-dictionary', 'daily-50.json'),
-    {
-      source: {
-        name: 'unknown',
-        url: '',
-        lookupUrlPrefix: '',
-        dictionaryAttribution: '',
-        accessedAt: '',
-        note: '',
-      },
-      items: [],
-    },
+    { source: emptySource, items: [] },
   );
-  const signDictionarySource = { ...dictionaryFile.source, note: dictionaryFile.note ?? '' };
-  const signDictionary: SignDictionaryRecord[] = dictionaryFile.items.map((it) => ({
+  const coreFile = readJson<{ source: SignDictionarySource; note?: string; items: any[] }>(
+    join(dataDir, 'sign-dictionary', 'core.json'),
+    { source: emptySource, items: [] },
+  );
+
+  const curatedGlosses = new Set(curatedFile.items.map((it) => it.gloss));
+  const dictionaryItems = [
+    ...curatedFile.items,
+    ...coreFile.items.filter((it) => !curatedGlosses.has(it.gloss)),
+  ];
+
+  const signDictionarySource = {
+    ...coreFile.source,
+    ...curatedFile.source,
+    note: [coreFile.note, curatedFile.note].filter(Boolean).join(' '),
+  };
+  const signDictionary: SignDictionaryRecord[] = dictionaryItems.map((it) => ({
     gloss: it.gloss,
     pinyin: it.pinyin ?? '',
     aliases: it.aliases ?? [],
@@ -150,6 +166,7 @@ export function loadData(root: string): DataBundle {
     imagePath: it.imagePath ?? null,
     composedFrom: it.composedFrom ?? null,
     matchType: it.matchType ?? null,
+    category: it.category ?? null,
     dictionaryStatus: it.dictionaryStatus ?? null,
     dictionaryCandidates: it.dictionaryCandidates ?? [],
     dictionaryNote: it.dictionaryNote ?? null,
