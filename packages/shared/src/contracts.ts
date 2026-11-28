@@ -25,6 +25,7 @@ export const RECOGNITION_SOURCES = [
   'mediapipe_classifier',
   'qwen_multimodal',
   'lanta_cslr',
+  'tfnet_cslr',
   'demo',
   'manual',
 ] as const;
@@ -35,6 +36,7 @@ export const SOURCE_LABELS: Record<RecognitionSource, string> = {
   mediapipe_classifier: '模板匹配 · 自采样本',
   qwen_multimodal: '多帧理解 · Qwen',
   lanta_cslr: '模型识别 · Lanta-CSLR',
+  tfnet_cslr: '本地识别 · TFNet CE-CSL',
   demo: '演示样例（非实时）',
   manual: '手动输入',
 };
@@ -264,6 +266,8 @@ export interface SignRecognitionWord {
 export interface SignRecognitionResponse {
   call?: ModelCall;
   requestedModelId?: string;
+  /** 本次模型回复解析失败，进行中的预览可继续采样。 */
+  outputIssue?: 'invalid_response' | 'empty_content' | 'truncated' | 'invalid_json' | 'invalid_sequence';
   /** 最终识别没有形成译文时仍保存已提交的这轮识别。 */
   incompleteTurn?: SignToTextResponse;
   status: 'success' | 'uncertain' | 'unavailable';

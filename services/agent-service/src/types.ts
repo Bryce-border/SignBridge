@@ -11,6 +11,7 @@ import type {
 } from '@signbridge/shared';
 import type { AssetRecord, DataBundle, GlossRecord, KnowledgeRecord } from './data/loadData';
 import type { SqliteDb } from './db/types';
+import { indexDictionaryTerms } from './translation/dictionaryPlanner';
 
 export interface StageEventPayload {
   sessionId: string;
@@ -70,6 +71,7 @@ export interface AgentDeps {
 
 export interface AgentDataLookups {
   glossByWord: Map<string, GlossRecord>;
+  dictionaryTerms: ReturnType<typeof indexDictionaryTerms>;
   assetById: Map<string, AssetRecord>;
   assetByGloss: Map<string, AssetRecord>;
   knowledgeById: Map<string, KnowledgeRecord>;
@@ -89,5 +91,5 @@ export function buildLookups(data: DataBundle): AgentDataLookups {
   const knowledgeById = new Map<string, KnowledgeRecord>();
   for (const k of data.knowledge) knowledgeById.set(k.id, k);
 
-  return { glossByWord, assetById, assetByGloss, knowledgeById };
+  return { glossByWord, dictionaryTerms: indexDictionaryTerms(data.signDictionary), assetById, assetByGloss, knowledgeById };
 }

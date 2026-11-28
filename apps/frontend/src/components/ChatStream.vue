@@ -53,8 +53,8 @@ function textAnswer(message: Message) {
   if (message.failed) return '这次没能完成，请重试。';
   if (message.role === 'signer') return message.text;
   if (message.role === 'system') {
-    return message.notice && message.text === message.notice
-      ? '这次我还没看清你的意思，可以再比一次吗？'
+    return message.text.startsWith('模型返回的词序结构无效（')
+      ? '模型返回的词序格式有误，这一轮没能生成译文。'
       : message.text;
   }
   if (!message.traceId) return '';

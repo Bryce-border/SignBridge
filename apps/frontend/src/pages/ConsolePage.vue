@@ -11,6 +11,7 @@ import SourceBadge from '@/components/SourceBadge.vue';
 import { api, ApiRequestError } from '@/services/api';
 import { tokenLabel } from '@/services/turnMetrics';
 import { Segmenter } from '@/vision/segmenter';
+import { CAPTURE_LIMIT, visionRequestFrames, type VisionSample } from '@/vision/visionSamples';
 import { DEMO_MAPPING } from '@/vision/handshapeMap';
 import { useClassifier } from '@/composables/useClassifier';
 import { useDictionaryImages } from '@/composables/useDictionaryImages';
@@ -29,11 +30,15 @@ const multimodalEnabled = ref(false);
 const localActive = computed(() => cameraOn.value && !multimodalEnabled.value);
 const multimodalBusy = ref(false);
 const finalizingVision = ref(false);
-const MAX_VISION_FRAMES = 24;
+const previewFailed = ref(false);
 let lastPreviewSize = 0;
 let visionRequest: AbortController | null = null;
 let visionGroup = '';
-const visionFrames = ref<string[]>([]);
+const visionFrames = ref<VisionSample[]>([]);
+const cameraStage = ref<InstanceType<typeof CameraStage> | null>(null);
+// 本地连续识别：整段录像交给本机 TFNet，不再向云端发送采样帧。
+const localCslr = ref(true);
+const localRecording = ref(false);
 const signRecognition = ref<SignRecognitionResponse | null>(null);
 const tokens = ref<GlossToken[]>([]);
 const alternatives = ref<Array<{ gloss: string; distance?: number }>>([]);
@@ -164,7 +169,7 @@ function closeCameraWindow(returnFocus = true) {
 
 const recognitionDisabled = computed(() =>
   localActive.value || !session.sessionId || session.switching || conv.busy || finalizingVision.value ||
-  (multimodalEnabled.value && visionFrames.value.length < 3));
+  (multimodalEnabled.value && (localCslr.value ? !localRecording.value : visionFrames.value.length < 3)));
 
 useCameraShortcut(() => {
   openCameraWindow();
@@ -196,15 +201,17 @@ function stopMultimodalRecognition() {
   visionRequest?.abort();
   visionRequest = null;
   finalizingVision.value = false;
+  previewFailed.value = false;
   lastPreviewSize = 0;
   multimodalEnabled.value = false;
   visionFrames.value = [];
+  localRecording.value = false;
   multimodalBusy.value = false;
 }
 
 function toggleMultimodalRecognition() {
   if (multimodalEnabled.value) {
-    if (visionFrames.value.length >= 3) void recognizeVisionBatch(true);
+    if (localCslr.value ? localRecording.value : visionFrames.value.length >= 3) void recognizeVisionBatch(true);
     return;
   }
   if (recognitionDisabled.value) return;
@@ -221,24 +228,78 @@ function toggleMultimodalRecognition() {
   cameraOn.value = true;
 }
 
-function onVisionFrame(dataUrl: string) {
+function onVisionFrame(sample: VisionSample) {
   if (!multimodalEnabled.value || finalizingVision.value || mode.value !== 'sign') return;
-  visionFrames.value.push(dataUrl);
-  if (visionFrames.value.length >= MAX_VISION_FRAMES) void recognizeVisionBatch(true);
-  else if (visionFrames.value.length - lastPreviewSize >= 6) void recognizeVisionBatch();
+  visionFrames.value.push(sample);
+  if (visionFrames.value.length >= CAPTURE_LIMIT) void recognizeVisionBatch(true);
+  else if (visionFrames.value.length - lastPreviewSize >= 12) void recognizeVisionBatch();
 }
 
 function onCameraState(state: { state: 'idle' | 'loading' | 'running' | 'error'; message?: string }) {
   cameraOn.value = state.state === 'running' || state.state === 'loading';
   cameraLoading.value = state.state === 'loading';
+  if (state.state === 'running' && multimodalEnabled.value && localCslr.value && !localRecording.value) {
+    localRecording.value = cameraStage.value?.startRecording() ?? false;
+    if (!localRecording.value) {
+      cameraError.value = '此浏览器无法录制视频，请改用 Chrome 或 Edge。';
+      cameraOn.value = false;
+      stopMultimodalRecognition();
+    }
+  }
   if (state.state === 'error') {
     cameraError.value = state.message ?? '摄像头启动失败。可以在输入区手动选词。';
     stopMultimodalRecognition();
   }
 }
 
+async function recognizeLocalVideo() {
+  if (!session.sessionId || finalizingVision.value) return;
+  finalizingVision.value = true;
+  visionEpoch += 1;
+  const epoch = visionEpoch;
+  const sessionId = session.sessionId;
+  visionRequest = new AbortController();
+  try {
+    const video = await cameraStage.value?.stopRecording();
+    localRecording.value = false;
+    if (!video) {
+      cameraError.value = '没有录到视频，请重新开始。';
+      return;
+    }
+    const result = await api.recognizeVideo(sessionId, video, visionGroup, visionRequest.signal);
+    if (epoch !== visionEpoch) return;
+    signRecognition.value = null;
+    tokens.value = result.glosses.map((gloss) => ({ gloss }));
+    meta.value = { mode: 'continuous', source: 'tfnet_cslr', modelId: result.modelId, note: '整段视频在本机识别' };
+    if (result.status === 'unavailable') cameraError.value = result.notice ?? '本地识别服务不可用。';
+    else if (!tokens.value.length) notice.value = result.notice ?? null;
+    else {
+      await runSign({
+        sessionId,
+        source: 'tfnet_cslr',
+        recognitionMode: 'continuous',
+        glossSequence: tokens.value,
+        status: result.status === 'success' ? 'success' : 'uncertain',
+        timestamp: Date.now(),
+        modelMeta: { modelId: result.modelId, frames: result.frames },
+      }, undefined, visionGroup);
+    }
+  } catch (err) {
+    if (epoch === visionEpoch) cameraError.value = errorText(err);
+  } finally {
+    if (epoch === visionEpoch) {
+      cameraOn.value = false;
+      stopMultimodalRecognition();
+    }
+  }
+}
+
 async function recognizeVisionBatch(final = false) {
   if (!multimodalEnabled.value || !session.sessionId || finalizingVision.value) return;
+  if (localCslr.value) {
+    if (final) await recognizeLocalVideo();
+    return;
+  }
   if (!final && multimodalBusy.value) return;
   if (final) {
     finalizingVision.value = true;
@@ -248,14 +309,16 @@ async function recognizeVisionBatch(final = false) {
   multimodalBusy.value = true;
   const epoch = visionEpoch;
   const sessionId = session.sessionId;
-  const frames = [...visionFrames.value];
-  lastPreviewSize = frames.length;
+  const frames = visionRequestFrames(visionFrames.value);
+  lastPreviewSize = visionFrames.value.length;
   visionRequest = new AbortController();
   try {
     const result = await api.recognizeSign(sessionId, frames, visionRequest.signal, {
       visionGroup, stage: final ? 'vision_final' : 'vision_preview',
     });
     if (epoch !== visionEpoch || !multimodalEnabled.value) return;
+    previewFailed.value = !final && result.status === 'unavailable' && !!result.outputIssue;
+    if (previewFailed.value) return;
     signRecognition.value = result;
     if (result.status === 'unavailable' && !final) cameraError.value = result.notice ?? '模型暂时不可用。';
     else notice.value = result.notice ?? null;
@@ -357,7 +420,7 @@ function closeSocket() {
 
 async function loadGlossOptions() {
   try {
-    const { items } = await api.signDictionary();
+    const { items } = await api.signDictionaryIndex();
     glossOptions.value = items.map((entry) => entry.gloss);
   } catch {
     glossOptions.value = [];
@@ -761,8 +824,8 @@ onBeforeUnmount(() => {
     <FloatingCamera v-if="cameraWindowOpen" :anchor-bottom="chatEl?.querySelector('.stage-head')?.getBoundingClientRect().bottom"
       @close="closeCameraWindow()">
       <template #view>
-        <CameraStage bare :active="cameraOn" :enable-local-tracking="!multimodalEnabled"
-          :emit-vision-frames="multimodalEnabled" :show-skeleton="true"
+        <CameraStage ref="cameraStage" bare :active="cameraOn" :enable-local-tracking="!multimodalEnabled"
+          :emit-vision-frames="multimodalEnabled && !localCslr" :show-skeleton="true"
           @frame="onFrame" @vision-frame="onVisionFrame" @state="onCameraState" />
       </template>
       <template #action>
@@ -775,13 +838,18 @@ onBeforeUnmount(() => {
         <p v-if="multimodalEnabled && tokens.length" class="camera-preview" role="status">
           预览 · {{ tokens.map(t => t.gloss).join(' / ') }}
         </p>
+        <p v-if="previewFailed && !finalizingVision" class="camera-disclosure" role="status">本次预览未更新，仍在录制。比划完可点击「说完了，翻译」。</p>
+        <p v-else-if="multimodalEnabled && !tokens.length && (localCslr ? localRecording : visionFrames.length) && !finalizingVision" class="camera-disclosure" role="status">正在录制，可以开始比划。</p>
         <p v-if="localActive" class="camera-disclosure">正在使用{{ localLabel }}，画面在浏览器处理。</p>
-        <p v-else-if="!multimodalEnabled && !cameraError" class="camera-disclosure">开始后将采样画面发送给 {{ SIGN_VISION_MODEL }}。</p>
+        <p v-else-if="!multimodalEnabled && !cameraError" class="camera-disclosure">{{ localCslr ? '开始后在本机录制整段视频，由本地 TFNet 识别，画面不上传云端。' : `开始后将采样画面发送给 ${SIGN_VISION_MODEL}。` }}</p>
         <p v-if="cameraError" class="camera-error" role="alert">{{ cameraError }}</p>
       </template>
       <template #details>
         <details class="camera-options">
           <summary>识别选项</summary>
+          <button v-if="!multimodalEnabled" type="button" class="camera-link" @click="localCslr = !localCslr">
+            {{ localCslr ? '改用云端多模态识别' : '改用本地整段识别' }}
+          </button>
           <button v-if="!multimodalEnabled" type="button" class="camera-link" @click="toggleCamera">
             {{ cameraOn ? '关闭本地识别' : '只用本地识别' }}
           </button>
@@ -817,14 +885,14 @@ onBeforeUnmount(() => {
 }
 .communication { display: flex; flex-direction: column; height: 100%; min-width: 0; min-height: 0; }
 .stage-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  border-bottom: 1px solid var(--line); padding: 14px clamp(16px, 3vw, 30px); }
+  border-bottom: 3px solid var(--line); padding: 14px clamp(16px, 3vw, 30px); }
 .stage-title, .stage-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .stage-title h1 { margin: 0; font: 700 22px/1.25 var(--font-display, var(--serif)); white-space: nowrap; }
 .scene-badge { color: var(--muted); border: 2px solid var(--line); padding: 0 8px;
   font: 10px/19px var(--font-mono, var(--mono)); white-space: nowrap; }
 .stage-info { color: var(--muted); font: 10px var(--font-mono, var(--mono)); white-space: nowrap; }
 .live { display: inline-flex; align-items: center; gap: 6px; }
-.live i { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 0 3px var(--accent-soft); }
+.live i { width: 6px; height: 6px; background: var(--alt); border-radius: 50%; box-shadow: 0 0 0 3px rgb(var(--signal-rgb) / .2); }
 .camera-launch { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 5px 9px;
   border: 2px solid var(--ink); background: var(--surface); color: var(--ink); font-size: 12px; }
 .camera-launch svg { width: 17px; height: 17px; }
@@ -850,6 +918,9 @@ onBeforeUnmount(() => {
 .send { flex: none; min-width: 100px; min-height: 42px; align-self: flex-end; border: 2px solid var(--ink);
   padding: 10px 15px; background: var(--accent); color: var(--accent-ink, var(--ink)); box-shadow: 3px 3px 0 var(--ink); }
 .quick { display: flex; gap: 6px; margin-top: 8px; overflow: auto; }
+.send { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
+.send:disabled { cursor: not-allowed; opacity: .45; }
+.mode-tabs button { font-size: 12px; }
 .quick button { flex: none; padding: 4px 10px; background: var(--surface); color: var(--muted); border: 2px solid var(--ink); font-size: 12px; }
 .tray { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
 .tray-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; font-size: 12px; background: var(--accent-soft); border: 1px solid var(--ink); }

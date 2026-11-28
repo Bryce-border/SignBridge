@@ -24,9 +24,19 @@ function readJsonLines(path) {
   });
 }
 
+// 与 TFNet 作者的 PreWords 规则一致：去括号注释、去词尾编号、纯数字去前导零、逗号问号全角。
+function normalizeGloss(word) {
+  let result = String(word).replace(/[(（\[{][^)）\]}]*[)）\]}]?/gu, '');
+  if (!result) return '';
+  if (/\d$/u.test(result) && !/^\d/u.test(result)) result = result.slice(0, -1);
+  if (/^\d+$/u.test(result)) result = String(Number(result));
+  return result.replace(/^,/u, '，').replace(/^\?/u, '？');
+}
+
 function tokens(value) {
-  if (Array.isArray(value)) return value.map(String).filter(Boolean);
-  return typeof value === 'string' ? value.trim().split(/\s+/u).filter(Boolean) : [];
+  const raw = Array.isArray(value) ? value.map(String)
+    : typeof value === 'string' ? value.trim().split(/\s+/u) : [];
+  return raw.map(normalizeGloss).filter(Boolean);
 }
 
 function wordErrorCounts(reference, hypothesis) {

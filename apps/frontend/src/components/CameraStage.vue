@@ -8,6 +8,7 @@ import { trackHands, wristOf } from '@/vision/tracking';
 import { FALLBACK_BODY, bodyFrameFromPose } from '@/vision/body';
 import type { BodyFrame } from '@/vision/body';
 import type { Landmark } from '@/vision/normalize';
+import { frameChange, SAMPLE_INTERVAL_MS, type VisionSample } from '@/vision/visionSamples';
 
 const props = defineProps<{
   active: boolean;
@@ -19,7 +20,7 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{
   (e: 'frame', payload: { frame: number[]; hands: number; ts: number }): void;
-  (e: 'vision-frame', dataUrl: string): void;
+  (e: 'vision-frame', sample: VisionSample): void;
   (e: 'state', payload: { state: 'idle' | 'loading' | 'running' | 'error'; message?: string }): void;
 }>();
 
@@ -40,6 +41,12 @@ let frameCount = 0;
 let fpsClock = performance.now();
 let lastEmitTs = 0;
 let lastVisionEmitTs = 0;
+const capture = document.createElement('canvas');
+const thumbnail = document.createElement('canvas');
+thumbnail.width = 32;
+thumbnail.height = 24;
+const thumbContext = thumbnail.getContext('2d', { willReadFrequently: true });
+let previousThumbnail: Uint8ClampedArray | undefined;
 let cameraGeneration = 0;
 let disposed = false;
 let loadingHand: Promise<HandLandmarker> | null = null;
@@ -226,18 +233,11 @@ function loop() {
         emit('frame', { frame: buildFrame(slots, bodyFrame), hands: detected.length, ts: now });
       }
 
-      if (props.emitVisionFrames && now - lastVisionEmitTs >= 240) {
+      if (props.emitVisionFrames && now - lastVisionEmitTs >= SAMPLE_INTERVAL_MS) {
         lastVisionEmitTs = now;
         try {
-          const capture = document.createElement('canvas');
-          const scale = Math.min(1, 480 / (video.videoWidth || 480));
-          capture.width = Math.max(1, Math.round((video.videoWidth || 480) * scale));
-          capture.height = Math.max(1, Math.round((video.videoHeight || 270) * scale));
-          const context = capture.getContext('2d');
-          if (context) {
-            context.drawImage(video, 0, 0, capture.width, capture.height);
-            emit('vision-frame', capture.toDataURL('image/jpeg', 0.58));
-          }
+          const sample = captureVisionSample(video);
+          if (sample) emit('vision-frame', sample);
         } catch {
           /* 单帧编码失败不影响摄像头预览和关键点追踪 */
         }
@@ -248,6 +248,31 @@ function loop() {
   }
 
   rafId = requestAnimationFrame(loop);
+}
+
+function captureVisionSample(video: HTMLVideoElement): VisionSample | undefined {
+  if (!video.videoWidth || !video.videoHeight) return;
+  const context = capture.getContext('2d');
+  if (!context) return;
+  let change = 0;
+  if (thumbContext) {
+    thumbContext.drawImage(video, 0, 0, thumbnail.width, thumbnail.height);
+    const pixels = thumbContext.getImageData(0, 0, thumbnail.width, thumbnail.height).data;
+    change = frameChange(pixels, previousThumbnail);
+    previousThumbnail = pixels;
+  }
+  // Keep even highly textured webcam images within the 3 MiB gateway limit at 24 frames.
+  let scale = Math.min(1, 640 / Math.max(video.videoWidth, video.videoHeight));
+  for (;;) {
+    const w = Math.max(1, Math.round(video.videoWidth * scale));
+    const h = Math.max(1, Math.round(video.videoHeight * scale));
+    if (capture.width !== w) capture.width = w;
+    if (capture.height !== h) capture.height = h;
+    context.drawImage(video, 0, 0, w, h);
+    const url = capture.toDataURL('image/jpeg', 0.72);
+    if (url.length <= 120_000) return { url, change };
+    scale *= 0.75;
+  }
 }
 
 async function start() {
@@ -293,6 +318,9 @@ async function start() {
     loading.value = false;
     fpsClock = performance.now();
     frameCount = 0;
+    lastVideoTime = -1;
+    lastVisionEmitTs = -Infinity;
+    previousThumbnail = undefined;
     emit('state', { state: 'running' });
     loop();
   } catch (err) {
@@ -312,7 +340,71 @@ async function start() {
   }
 }
 
+let recorder: MediaRecorder | null = null;
+let recordedChunks: Blob[] = [];
+
+function recorderMimeType(): string | undefined {
+  if (typeof MediaRecorder === 'undefined') return undefined;
+  return ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4']
+    .find((type) => MediaRecorder.isTypeSupported(type));
+}
+
+/** 从当前摄像头流开始录一整段视频，供本地连续手语识别使用。 */
+function startRecording(): boolean {
+  if (!stream || recorder) return false;
+  const mimeType = recorderMimeType();
+  if (!mimeType) return false;
+  recordedChunks = [];
+  try {
+    const next = new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 2_500_000 });
+    next.ondataavailable = (event) => {
+      if (event.data.size) recordedChunks.push(event.data);
+    };
+    next.start(500);
+    recorder = next;
+    return true;
+  } catch {
+    recorder = null;
+    return false;
+  }
+}
+
+/** 结束录制并返回整段视频；没有录到内容时返回 null。 */
+function stopRecording(): Promise<Blob | null> {
+  const active = recorder;
+  if (!active) return Promise.resolve(null);
+  recorder = null;
+  return new Promise((resolve) => {
+    const finish = () => {
+      const blob = new Blob(recordedChunks, { type: active.mimeType });
+      recordedChunks = [];
+      resolve(blob.size ? blob : null);
+    };
+    if (active.state === 'inactive') {
+      finish();
+      return;
+    }
+    active.onstop = finish;
+    active.stop();
+  });
+}
+
+function discardRecording() {
+  const active = recorder;
+  recorder = null;
+  recordedChunks = [];
+  if (!active) return;
+  active.ondataavailable = null;
+  active.onstop = null;
+  try {
+    if (active.state !== 'inactive') active.stop();
+  } catch {
+    /* 录制器已经停止 */
+  }
+}
+
 function stopStream() {
+  discardRecording();
   if (stream) {
     stream.getTracks().forEach((t) => { t.onended = null; t.stop(); });
     stream = null;
@@ -367,6 +459,8 @@ watch(
     })();
   },
 );
+
+defineExpose({ startRecording, stopRecording });
 
 onBeforeUnmount(() => {
   disposed = true;

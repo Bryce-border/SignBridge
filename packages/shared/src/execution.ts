@@ -15,7 +15,7 @@ export interface ExecutionStep {
   stage: string;
   message: string;
   at: number;
-  detail?: { count?: number; ids?: string[] };
+  detail?: { count?: number; ids?: string[]; captureStage?: 'vision_preview' | 'vision_final' | 'vision_practice' };
 }
 export interface TokenUsageSummary {
   inputTokens: number;

@@ -41,6 +41,7 @@ const practiceWords = computed(() => wordNames.value.flatMap((gloss) => {
   return word && word.pictures.every(({ src }) => !failedImages.value.has(src)) ? [word] : [];
 }));
 const selectedWords = computed(() => selection.value.map((gloss) => ({ gloss, data: courseWords.value.get(gloss) })));
+const expectedSteps = computed(() => selectedWords.value.flatMap(word => word.data?.components ?? [word.gloss]));
 const canFollow = computed(() => selectedWords.value.every((word) => word.data?.cameraAvailable));
 const pending = computed(() => supplements.value.filter((item) => {
   const word = surfaceSupplement(item);
@@ -73,6 +74,7 @@ async function load() {
       const parts = entry.composedFrom?.length ? entry.composedFrom : [entry];
       return {
         gloss: entry.gloss,
+        components: parts.map(part => part.gloss),
         description: entry.actionDescription ?? '',
         pictures: parts.flatMap((part) => {
           const src = dictionaryImageUrl(part.imagePath);
@@ -176,7 +178,7 @@ onBeforeUnmount(() => observer?.disconnect());
             </li>
           </ol>
           <p v-if="sentence" class="reference">这组词序用于课堂演示，待手语使用者校订。</p>
-          <LearningCamera v-if="canFollow" :key="scene.id + '|' + selection.join('|')" :expected="selection" />
+          <LearningCamera v-if="canFollow" :key="scene.id + '|' + selection.join('|')" :expected="selection" :expected-steps="expectedSteps" />
         </template>
       </article>
     </div>

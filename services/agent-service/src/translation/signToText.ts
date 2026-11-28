@@ -110,11 +110,12 @@ export async function runSignToText(
     return fail('NO_HAND_DETECTED', '画面中没有检测到手，请把手放到摄像头前再试一次。');
   }
 
+  // 本地 TFNet 输出 CE-CSL 的开放词表，不能按 50 词词库过滤，全部词序交给中文整理。
+  const openVocabulary = rec.source === 'tfnet_cslr';
   const knownTokens: GlossToken[] = [];
   const unknownGlosses: string[] = [];
-  const dailyWords = new Set(deps.data.signDictionary.map((entry) => entry.gloss));
   for (const t of allTokens) {
-    if (lookups.glossByWord.has(t.gloss) || dailyWords.has(t.gloss)) knownTokens.push(t);
+    if (openVocabulary || lookups.glossByWord.has(t.gloss) || lookups.dictionaryTerms.has(t.gloss)) knownTokens.push(t);
     else unknownGlosses.push(t.gloss);
   }
   if (knownTokens.length === 0) {

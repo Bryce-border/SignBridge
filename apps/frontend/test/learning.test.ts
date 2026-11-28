@@ -50,6 +50,19 @@ test('摄像头置信不足、空结果或库外词不计分，词序评分保�
   assert.equal(sequenceScore(['我', '你'], ['你', '我']), 0);
 });
 
+test('跟练对完整的组成动作序列按同一目标计分，漏掉或交换步骤仍扣分', () => {
+  const target = ['我', '想要', '喝水'];
+  const steps = ['我', '想', '要', '喝', '水'];
+  const result = (actual: string[]) => ({
+    status: 'success', unmatchedGlosses: [], recognizedSequence: actual.map(gloss => ({
+      gloss, dictionaryAction: { matchType: gloss === '我' ? 'exact' : 'component', composedFrom: null },
+    })),
+  });
+  assert.equal(scoreRecognition(target, result(steps), steps), 100);
+  assert.equal(scoreRecognition(target, result(['我', '想', '要', '喝']), steps), 80);
+  assert.ok(scoreRecognition(target, result(['我', '要', '想', '喝', '水']), steps)! < 100);
+});
+
 test('可编辑清单连接到现有场景，补充说明和出处后可用于学习，图片仅从指定目录取', () => {
   assert.ok(isSupplementList(supplements));
   for (const item of supplements) assert.ok(lessonScenes.some((scene) => scene.id === item.scene));

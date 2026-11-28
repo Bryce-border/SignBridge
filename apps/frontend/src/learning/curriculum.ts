@@ -42,6 +42,7 @@ export const lessonScenes: LessonScene[] = [
 
 export interface LearningWord {
   gloss: string;
+  components?: string[];
   description: string;
   pictures: Array<{ src: string; label: string }>;
   source: string;
@@ -91,9 +92,19 @@ export function sequenceScore(target: string[], actual: string[]): number {
 
 export function scoreRecognition(
   target: string[],
-  result: { status: string; recognizedSequence: Array<{ gloss: string }>; unmatchedGlosses: string[] },
+  result: { status: string; recognizedSequence: Array<{
+    gloss: string; dictionaryAction?: { matchType: string | null; composedFrom: Array<{ gloss: string }> | null };
+  }>; unmatchedGlosses: string[] },
+  expectedSteps?: string[],
 ): number | null {
   if (result.status !== 'success' || !result.recognizedSequence.length || result.unmatchedGlosses.length) return null;
+  if (expectedSteps && result.recognizedSequence.some(word => word.dictionaryAction?.matchType === 'component')) {
+    const steps = result.recognizedSequence.flatMap(word => {
+      const parts = word.dictionaryAction?.composedFrom;
+      return parts?.length ? parts.map(part => part.gloss) : [word.gloss];
+    });
+    return sequenceScore(expectedSteps, steps);
+  }
   return sequenceScore(target, result.recognizedSequence.map((word) => word.gloss));
 }
 

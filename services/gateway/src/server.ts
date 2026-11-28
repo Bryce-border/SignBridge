@@ -25,6 +25,7 @@ import type { RouteContext } from './routes/types';
 import { registerHealthRoutes } from './routes/health';
 import { registerSessionRoutes } from './routes/session';
 import { registerTranslationRoutes } from './routes/translation';
+import { registerVideoRecognitionRoutes } from './routes/videoRecognition';
 import { registerConversationRoutes } from './routes/conversation';
 import { registerDemoRoutes } from './routes/demo';
 import { registerAssetRoutes } from './routes/assets';
@@ -125,6 +126,7 @@ export async function buildServer(overrides: Partial<AppConfig> = {}): Promise<B
   await registerHealthRoutes(app, ctx);
   await registerSessionRoutes(app, ctx);
   await registerTranslationRoutes(app, ctx);
+  await registerVideoRecognitionRoutes(app, ctx);
   await registerConversationRoutes(app, ctx);
   await registerDemoRoutes(app, ctx);
   await registerAssetRoutes(app, ctx);

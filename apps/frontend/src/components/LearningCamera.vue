@@ -7,15 +7,16 @@ import { useCameraShortcut } from '@/composables/useCameraShortcut';
 import { api } from '@/services/api';
 import { useSessionStore } from '@/stores/session';
 import { scoreRecognition } from '@/learning/curriculum';
+import { CAPTURE_LIMIT, visionRequestFrames, type VisionSample } from '@/vision/visionSamples';
 
-const props = defineProps<{ expected: string[] }>();
+const props = defineProps<{ expected: string[]; expectedSteps: string[] }>();
 const session = useSessionStore();
 const floating = ref(false);
 const launcher = ref<HTMLButtonElement | null>(null);
 const cameraOn = ref(false);
 const cameraReady = ref(false);
 const recording = ref(false);
-const frames = ref<string[]>([]);
+const frames = ref<VisionSample[]>([]);
 const busy = ref(false);
 const notice = ref('');
 const recognized = ref<string[]>([]);
@@ -68,10 +69,10 @@ function cameraState(event: { state: string; message?: string }) {
   }
 }
 
-function takeFrame(frame: string) {
-  if (!recording.value || !cameraReady.value || frames.value.length >= 24) return;
+function takeFrame(frame: VisionSample) {
+  if (!recording.value || !cameraReady.value || frames.value.length >= CAPTURE_LIMIT) return;
   frames.value.push(frame);
-  if (frames.value.length === 24) {
+  if (frames.value.length === CAPTURE_LIMIT) {
     recording.value = false;
     notice.value = '已录满本段，请提交评分或取消重录。';
   }
@@ -79,7 +80,7 @@ function takeFrame(frame: string) {
 
 async function submit() {
   if (busy.value || frames.value.length < 3 || !session.sessionId) return;
-  const captured = frames.value.slice();
+  const captured = visionRequestFrames(frames.value);
   const id = session.sessionId;
   stopCamera();
   busy.value = true;
@@ -92,7 +93,7 @@ async function submit() {
     if (controller.signal.aborted || id !== session.sessionId) return;
     usedModel.value = result.modelId;
     recognized.value = result.recognizedSequence.map(item => item.gloss);
-    score.value = scoreRecognition(props.expected, result);
+    score.value = scoreRecognition(props.expected, result, props.expectedSteps);
     if (score.value === null) {
       notice.value = (result.notice || '模型未能确定完整词序，请重新比划。') + ' 本次未计分。';
       return;
@@ -142,7 +143,7 @@ onBeforeUnmount(() => request?.abort());
             :disabled="!session.sessionId || session.switching" @click="recordOrSubmit">开始录制</button>
           <button v-else type="button" class="btn primary" aria-keyshortcuts="Alt+Shift+S"
             :disabled="frames.length < 3" @click="submit">提交评分</button>
-          <span v-if="recording" role="status">正在录制</span>
+          <span v-if="recording" role="status">{{ frames.length ? '正在录制，可以开始比划。' : '正在开启摄像头…' }}</span>
         </div>
       </template>
       <template #details>

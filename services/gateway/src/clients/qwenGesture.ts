@@ -2,22 +2,26 @@ import { z } from 'zod';
 import { modelCall, SIGN_VISION_MODEL } from '@signbridge/shared';
 import type {
   SignDictionaryAction,
-  SignDictionaryStep,
   SignRecognitionResponse,
 } from '@signbridge/shared';
+import { createDictionaryAction, indexDictionaryTerms } from '@signbridge/agent-service';
 import type { SignDictionaryRecord } from '@signbridge/agent-service';
-import { buildGesturePrompt, hasMatchingCues } from './gesturePrompt';
+import { buildGesturePrompt, greetingFromFrames, hasMatchingCues } from './gesturePrompt';
+
+const alternativeSchema = z.object({
+  gloss: z.string().trim().min(1),
+  confidence: z.number().min(0).max(1).default(0.25),
+});
 
 const qwenOutputSchema = z.object({
   sequence: z.array(z.object({
     gloss: z.string().min(1),
     confidence: z.number().min(0).max(1).default(0.5),
     cues: z.unknown().optional(),
-    alternatives: z.array(z.object({
-      gloss: z.string().min(1),
-      confidence: z.number().min(0).max(1).default(0.25),
-    })).optional(),
-  })).max(16).default([]),
+    greetingFrames: z.unknown().optional(),
+    // 单个备选项无效时，主词及其他备选仍可参与识别。
+    alternatives: z.unknown().optional(),
+  })).max(16),
 });
 
 export interface QwenGestureConfig {
@@ -37,12 +41,13 @@ export function qwenGestureConfigFromEnv(env: NodeJS.ProcessEnv = process.env): 
   };
 }
 
-function extractJson(content: unknown): unknown {
-  const text = typeof content === 'string'
-    ? content
-    : Array.isArray(content)
-      ? content.map((part) => typeof part?.text === 'string' ? part.text : '').join('\n')
-      : '';
+function responseText(content: unknown): string {
+  if (typeof content === 'string') return content;
+  if (!Array.isArray(content)) return '';
+  return content.map(part => typeof part?.text === 'string' ? part.text : '').join('');
+}
+
+function extractJson(text: string): unknown {
   const cleaned = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
   try {
     return JSON.parse(cleaned);
@@ -56,30 +61,17 @@ function extractJson(content: unknown): unknown {
 
 function actionFor(
   gloss: string,
-  dictionaryByTerm: Map<string, SignDictionaryRecord>,
+  dictionaryByTerm: ReturnType<typeof indexDictionaryTerms>,
   sequence: number,
   confidence: number,
-): SignDictionaryAction | null {
-  const entry = dictionaryByTerm.get(gloss.trim());
-  if (!entry) return null;
-  const composedFrom: SignDictionaryStep[] | null = entry.composedFrom?.map((part) => ({
-    gloss: part.gloss,
-    dictionaryLabel: part.dictionaryLabel,
-    actionDescription: part.actionDescription,
-    imagePath: part.imagePath,
-  })) ?? null;
+): (SignDictionaryAction & { confidence: number }) | null {
+  const hit = dictionaryByTerm.get(gloss.trim());
+  if (!hit) return null;
+  const action = createDictionaryAction(hit.entry, hit.term, sequence, hit.fromComponent);
   return {
-    gloss: entry.gloss,
-    sequence,
-    matchedText: gloss.trim(),
-    dictionaryLabel: entry.dictionaryLabel,
-    actionDescription: entry.actionDescription ?? '',
-    actionPhases: entry.actionPhases,
-    imagePath: entry.imagePath,
-    composedFrom,
-    matchType: entry.matchType,
-    signerVerified: entry.signerVerified,
-    reviewNote: entry.reviewNote,
+    ...action,
+    composedFrom: action.composedFrom?.map(({ gloss, dictionaryLabel, actionDescription, imagePath }) =>
+      ({ gloss, dictionaryLabel, actionDescription, imagePath })) ?? null,
     confidence,
   };
 }
@@ -89,7 +81,7 @@ function unavailable(modelId: string, notice: string): SignRecognitionResponse {
 }
 
 async function requestChatVision(config: QwenGestureConfig, frames: string[],
-  prompt: string, signal: AbortSignal, fetcher: typeof fetch): Promise<{ modelId: string; content?: unknown; usage?: unknown; notice?: string }> {
+  prompt: string, signal: AbortSignal, fetcher: typeof fetch) {
   let modelId: string = SIGN_VISION_MODEL;
   let usage: unknown;
   const response = await fetcher(`${config.baseUrl.replace(/\/$/, '')}/chat/completions`, {
@@ -126,25 +118,48 @@ async function requestChatVision(config: QwenGestureConfig, frames: string[],
   }
 
   const payload = await response.text();
-  let content: unknown;
+  let content = '';
+  let finishReason: unknown;
+  let invalidResponse = false;
   if (response.headers.get('content-type')?.includes('text/event-stream')) {
-    let answer = '';
     for (const line of payload.split(/\r?\n/)) {
       if (!line.startsWith('data:')) continue;
       const event = line.slice(5).trim();
       if (!event || event === '[DONE]') continue;
-      const chunk = JSON.parse(event);
-      if (chunk.usage) usage = chunk.usage;
-      if (typeof chunk.model === 'string') modelId = chunk.model;
-      if (chunk.error) return { modelId, usage, notice: '多模态模型在流式输出时返回错误。' };
-      answer += chunk.choices?.[0]?.delta?.content ?? '';
+      try {
+        const chunk = JSON.parse(event);
+        if (chunk.usage) usage = chunk.usage;
+        if (typeof chunk.model === 'string') modelId = chunk.model;
+        if (chunk.error) return { modelId, usage, notice: '多模态模型在流式输出时返回错误。' };
+        const choice = chunk.choices?.[0];
+        content += responseText(choice?.delta?.content);
+        if (choice?.finish_reason != null) finishReason = choice.finish_reason;
+      } catch (error) {
+        if (!(error instanceof SyntaxError)) throw error;
+        invalidResponse = true;
+      }
     }
-    content = answer;
   } else {
-    const result = JSON.parse(payload);
-    usage = result.usage;
-    if (typeof result.model === 'string') modelId = result.model;
-    content = result.choices?.[0]?.message?.content;
+    try {
+      const result = JSON.parse(payload);
+      usage = result.usage;
+      if (typeof result.model === 'string') modelId = result.model;
+      const choice = result.choices?.[0];
+      content = responseText(choice?.message?.content);
+      finishReason = choice?.finish_reason;
+    } catch (error) {
+      if (!(error instanceof SyntaxError)) throw error;
+      invalidResponse = true;
+    }
+  }
+  if (invalidResponse) {
+    return { modelId, usage, outputIssue: 'invalid_response' as const, notice: '多模态服务的响应包无法解析。' };
+  }
+  if (finishReason === 'length') {
+    return { modelId, usage, outputIssue: 'truncated' as const, notice: '模型达到输出长度上限，识别结果被截断。' };
+  }
+  if (!content.trim()) {
+    return { modelId, usage, outputIssue: 'empty_content' as const, notice: '模型没有返回识别结果文本。' };
   }
   return { content, modelId, usage };
 }
@@ -157,6 +172,7 @@ export function createQwenGestureRecognizer(
     frames: string[],
     dictionary: SignDictionaryRecord[],
     stage: 'vision_preview' | 'vision_final' | 'vision_practice' = 'vision_final',
+    earlierPoint = false,
   ): Promise<SignRecognitionResponse> {
     const at = Date.now();
     const requestedModelId = SIGN_VISION_MODEL;
@@ -172,13 +188,9 @@ export function createQwenGestureRecognizer(
       };
     }
 
-    const dictionaryByTerm = new Map<string, SignDictionaryRecord>();
-    for (const entry of dictionary) {
-      dictionaryByTerm.set(entry.gloss, entry);
-      for (const alias of entry.aliases) dictionaryByTerm.set(alias, entry);
-    }
+    const dictionaryByTerm = indexDictionaryTerms(dictionary);
 
-    const prompt = buildGesturePrompt(dictionary, stage === 'vision_preview');
+    const prompt = buildGesturePrompt(dictionary, stage === 'vision_preview', earlierPoint);
 
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), config.timeoutMs);
@@ -187,39 +199,50 @@ export function createQwenGestureRecognizer(
     const call = () => modelCall(stage, reportedModel, at, false, usage);
     try {
       const reply = await requestChatVision(config, frames, prompt, controller.signal, fetcher);
-      const content = reply.content;
       usage = reply.usage;
       reportedModel = reply.modelId;
-      if (reply.notice) return { ...unavailable(reportedModel, reply.notice), requestedModelId, call: call() };
-      const parsed = qwenOutputSchema.parse(extractJson(content));
+      if (reply.notice !== undefined) return { ...unavailable(reportedModel, reply.notice), outputIssue: reply.outputIssue, requestedModelId, call: call() };
+      const parsed = qwenOutputSchema.parse(extractJson(reply.content));
       const recognizedSequence: SignRecognitionResponse['recognizedSequence'] = [];
       const unmatchedGlosses: string[] = [];
       const insufficientEvidence = new Set<string>();
+      const unresolvedAlternatives = new Set<string>();
+      let unresolvedGreetingPrefix = false;
 
       for (const [index, word] of parsed.sequence.entries()) {
-        const dictionaryAction = actionFor(word.gloss, dictionaryByTerm, index + 1, word.confidence);
+        let gloss = word.gloss.trim();
+        const reviewGreeting = gloss === '你们好' || (gloss === '好' && parsed.sequence.length === 1);
+        if (reviewGreeting) {
+          const supported = greetingFromFrames(word.greetingFrames, frames.length);
+          if (!supported || (gloss === '你们好' && supported !== gloss) || (earlierPoint && supported === '好')) {
+            unresolvedGreetingPrefix ||= earlierPoint && gloss === '好';
+            insufficientEvidence.add(gloss);
+            continue;
+          }
+          gloss = supported;
+        }
+        const dictionaryAction = actionFor(gloss, dictionaryByTerm, index + 1, word.confidence);
         if (!dictionaryAction) {
           unmatchedGlosses.push(word.gloss);
           continue;
         }
-        if (!hasMatchingCues(dictionaryAction.gloss, word.cues)) {
+        if (!reviewGreeting && !hasMatchingCues(dictionaryAction.gloss, word.cues)) {
           insufficientEvidence.add(dictionaryAction.gloss);
           continue;
         }
         const alternatives: SignRecognitionResponse['recognizedSequence'][number]['alternatives'] = [];
-        for (const alternative of word.alternatives ?? []) {
-          const candidate = actionFor(
-            alternative.gloss,
-            dictionaryByTerm,
-            index + 1,
-            alternative.confidence,
-          );
-          if (candidate && candidate.gloss !== dictionaryAction.gloss) {
-            alternatives.push({
-              gloss: candidate.gloss,
-              confidence: alternative.confidence,
-              dictionaryAction: candidate,
-            });
+        const raw = word.alternatives ?? [];
+        for (const item of Array.isArray(raw) ? raw : [raw]) {
+          const alternative = alternativeSchema.safeParse(typeof item === 'string' ? { gloss: item } : item);
+          const candidate = alternative.success
+            ? actionFor(alternative.data.gloss, dictionaryByTerm, index + 1, alternative.data.confidence)
+            : null;
+          if (!candidate) {
+            unresolvedAlternatives.add(dictionaryAction.gloss);
+            continue;
+          }
+          if (candidate.gloss !== dictionaryAction.gloss) {
+            alternatives.push({ gloss: candidate.gloss, confidence: candidate.confidence, dictionaryAction: candidate });
           }
         }
         recognizedSequence.push({
@@ -230,27 +253,38 @@ export function createQwenGestureRecognizer(
         });
       }
 
+      // A discarded prefix followed by a valid thumb must not become a complete one-word translation.
+      if (insufficientEvidence.size && recognizedSequence.length === 1 && recognizedSequence[0].gloss === '好') {
+        recognizedSequence.length = 0;
+      }
       const status = recognizedSequence.length === 0
         ? 'uncertain'
-        : insufficientEvidence.size || recognizedSequence.some((word) => word.confidence < 0.6 || word.alternatives.length > 0)
+        : insufficientEvidence.size || unresolvedAlternatives.size || recognizedSequence.some((word) => word.confidence < 0.6 || word.alternatives.length > 0)
           ? 'uncertain'
           : 'success';
-      const notice = insufficientEvidence.size
+      const notice = unresolvedGreetingPrefix
+        ? '结尾看到了「好」，但前段指向动作尚未确认。请从起手开始再比划一次。'
+        : insufficientEvidence.size
         ? `「${[...insufficientEvidence].join('、')}」的手形、方向或后续动作尚未确认，请让手指和完整动作入镜再试。`
         : unmatchedGlosses.length
         ? `模型返回了词库之外的词，已过滤：${unmatchedGlosses.join('、')}`
+        : unresolvedAlternatives.size
+        ? `「${[...unresolvedAlternatives].join('、')}」有备选词无法核对，已保留主词供确认。`
         : recognizedSequence.length === 0
           ? '这段画面暂时无法与词库动作描述匹配，请调整手部位置后再试。'
           : undefined;
 
       return { status, modelId: reportedModel, requestedModelId, recognizedSequence, unmatchedGlosses, notice, call: call() };
     } catch (error) {
+      const outputIssue = error instanceof SyntaxError ? 'invalid_json' : error instanceof z.ZodError ? 'invalid_sequence' : undefined;
       const message = (error as Error).name === 'AbortError'
         ? '多模态识别请求超时，请缩短片段后重试。'
-        : error instanceof SyntaxError || error instanceof z.ZodError
-        ? '模型返回的识别结果格式无效，请重新比划。'
+        : error instanceof SyntaxError
+        ? '模型返回的识别文本无法解析为完整 JSON。'
+        : error instanceof z.ZodError
+        ? `模型返回的词序结构无效（${error.issues[0]?.path.join('.') || '根对象'}）。`
         : '多模态识别暂时不可用，请检查网络与模型配置。';
-      return { ...unavailable(reportedModel, message), requestedModelId, call: call() };
+      return { ...unavailable(reportedModel, message), outputIssue, requestedModelId, call: call() };
     } finally {
       clearTimeout(timeout);
     }
